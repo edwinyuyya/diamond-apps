@@ -28,6 +28,15 @@ Sheet harus dibagikan "Siapa saja yang memiliki link: Pelihat". Alternatif: down
 | `public/produk/` | Foto produk dari Google Drive (dikompres ke .webp), lalu isi `images: ['/produk/<slug>/01.webp']` di products.js. Bisa juga langsung paste link share Google Drive. |
 | `components/home/HeroSlider.jsx` | Teks/gambar banner beranda |
 
+## Tema toko (Normal / Natal)
+- Ganti di **/admin → Pengaturan → Tema tampilan toko**. Berlaku langsung untuk semua pengunjung.
+- **Desain normal tidak dihapus.** Semua gaya Natal hanya aktif di `html[data-theme=natal]` (bagian akhir `app/globals.css`),
+  banner Natal memakai file terpisah `public/banner/*-natal-*.webp`. Pilih **Normal** untuk kembali ke desain semula.
+- Banner bawaan di slide ikut tema otomatis; banner unggahan owner tidak diubah.
+- **Titik pemulihan (backup) desain sebelum Natal:** commit `99ef1b8` di branch ini
+  (`git checkout 99ef1b8 -- toko-mainan` mengembalikan seluruh kode ke versi itu bila diperlukan).
+- Banner Natal dibuat ulang dengan `python3 scripts/make_banners_natal.py`.
+
 ## Slide banner beranda
 Diatur di **/admin → Slide Banner**: ganti gambar, link tujuan, urutan, tampil/sembunyi, tambah/hapus (maks 10).
 Ukuran gambar: komputer 1920×640 px, HP 1080×1080 px (opsional), plus versi Inggris (opsional).
