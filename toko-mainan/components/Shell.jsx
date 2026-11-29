@@ -6,6 +6,7 @@ import Header from './Header';
 import CartDrawer from './CartDrawer';
 import { waChatUrl } from '../lib/order';
 import { STORE } from '../lib/config';
+import Snow from './Snow';
 import { LangProvider, useLang } from './LangProvider';
 
 function Toast() {
@@ -22,14 +23,15 @@ function WaFloat() {
   );
 }
 
-export default function Shell({ children, footer, catalog, lang }) {
+export default function Shell({ children, footer, catalog, lang, theme }) {
   // Halaman admin tampil tanpa header/footer toko
   if (usePathname()?.startsWith('/admin')) return <CatalogProvider catalog={catalog}>{children}</CatalogProvider>;
   return (
     <LangProvider lang={lang}>
     <CatalogProvider catalog={catalog}>
     <StoreProvider>
-      <Header />
+      <Header theme={theme} />
+      {theme === 'natal' && <Snow />}
       <main>{children}</main>
       {footer}
       <CartDrawer />

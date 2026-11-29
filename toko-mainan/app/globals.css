@@ -708,3 +708,93 @@ body:has(.sticky-buy.show) .wa-float{bottom:100px}
   .adm-bar nav{width:100%;overflow-x:auto;gap:18px;white-space:nowrap;font-size:14.5px;padding:4px 0 2px;scrollbar-width:none}
   .adm-bar nav a,.adm-bar nav button{flex:none}
 }
+
+/* ═════════════ TEMA NATAL (html[data-theme=natal], diatur di /admin/pengaturan) ═════════════ */
+[data-theme=natal]{
+  --orange:#c8102e;--orange2:#a00d24;--yellow:#f6c343;--teal:#0d5a32;--navy:#0b4a2a;--navy2:#08311c;--blue:#0d6b3a;--red:#d6001c;
+  --x-red:#c8102e;--x-red2:#9e0b22;--x-green:#0d5a32;--x-green2:#08311c;--x-gold:#f6c343;
+}
+/* bar pengumuman & header */
+[data-theme=natal] .topbar{background:var(--x-green2);border-color:var(--x-green2);color:#fff}
+[data-theme=natal] .ann a{color:var(--x-gold)}
+[data-theme=natal] .util a{border-color:rgba(255,255,255,.22)}
+[data-theme=natal] .mainbar{position:relative;color:#fff;
+  background:radial-gradient(circle,rgba(255,255,255,.14) 1.6px,transparent 2.2px) 0 0/26px 26px,linear-gradient(180deg,#d4142f,#a90c24)}
+[data-theme=natal] .mainbar::after{content:'';position:absolute;left:0;right:0;bottom:-19px;height:24px;pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='24'%3E%3Cpath d='M0 2 Q37 16 75 2 T150 2' stroke='%23123b22' stroke-width='2' fill='none'/%3E%3Cg%3E%3Crect x='15' y='6' width='5' height='4' fill='%23555'/%3E%3Cellipse cx='17.5' cy='15' rx='4.5' ry='6.5' fill='%23ff3b3b'/%3E%3Crect x='53' y='10' width='5' height='4' fill='%23555'/%3E%3Cellipse cx='55.5' cy='19' rx='4.5' ry='5.5' fill='%23ffd34d'/%3E%3Crect x='92' y='10' width='5' height='4' fill='%23555'/%3E%3Cellipse cx='94.5' cy='19' rx='4.5' ry='5.5' fill='%233ad16a'/%3E%3Crect x='130' y='6' width='5' height='4' fill='%23555'/%3E%3Cellipse cx='132.5' cy='15' rx='4.5' ry='6.5' fill='%234aa8ff'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 24px repeat-x;
+  filter:drop-shadow(0 0 4px rgba(255,220,120,.55))}
+[data-theme=natal] .mainbar .logo{background:#fff;border-radius:14px;padding:4px 10px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+[data-theme=natal] .mainbar .logo img{height:46px}
+[data-theme=natal] .logo-wrap{position:relative;display:flex;flex-shrink:0}
+[data-theme=natal] .santa-hat{position:absolute;left:-16px;top:-15px;width:46px;transform:rotate(-20deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+[data-theme=natal] .menu > *{color:#fff}
+[data-theme=natal] .menu > *:hover,[data-theme=natal] .menu > .on{background:rgba(255,255,255,.16)}
+[data-theme=natal] .menu .sale{background:var(--x-gold);color:#8e0b1e}
+[data-theme=natal] .menu .sale:hover{background:#ffd76a}
+[data-theme=natal] .mainbar .ico-btn{color:#fff}
+[data-theme=natal] .mainbar .ico-btn:hover{background:rgba(255,255,255,.16)}
+[data-theme=natal] .count{background:var(--x-gold);color:#8e0b1e}
+[data-theme=natal] .mnav-top{background:linear-gradient(180deg,#d4142f,#a90c24)}
+[data-theme=natal] .mnav-top .logo{background:#fff;border-radius:12px;padding:3px 8px}
+[data-theme=natal] .mnav-top .ico-btn{color:#fff}
+@media (max-width:900px){
+  [data-theme=natal] .mainbar .logo img{height:38px}
+  [data-theme=natal] .mainbar .logo{padding:3px 7px;border-radius:11px}
+  [data-theme=natal] .santa-hat{width:34px;left:-11px;top:-11px}
+}
+/* salju turun */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(20,60,110,.35),0 0 6px rgba(255,255,255,.9);animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(var(--drift),105vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+/* kotak menu beranda: latar hijau malam + topi salju di kartu */
+[data-theme=natal] .tiles-sec{background:radial-gradient(circle,rgba(255,255,255,.1) 1.5px,transparent 2px) 0 0/30px 30px,linear-gradient(180deg,#0b3d24,#072a18)}
+[data-theme=natal] .tcard::after{content:'';position:absolute;left:0;right:0;top:0;height:18px;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,#fff 9px,transparent 9.5px) 0 4px/26px 14px repeat-x,linear-gradient(#fff,#fff) 0 0/100% 6px no-repeat;
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.12))}
+[data-theme=natal] .ttabs button.on{box-shadow:0 4px 0 #b8860b}
+
+/* penawaran spesial, pita hadiah, cari hadiah */
+[data-theme=natal] .offers{background:radial-gradient(circle,rgba(255,255,255,.12) 1.6px,transparent 2.2px) 0 0/28px 28px,var(--x-green)}
+[data-theme=natal] .offers .sec-title{color:#fff}
+[data-theme=natal] .offers .tabs-lg.dark button{color:rgba(255,255,255,.7)}
+[data-theme=natal] .offers .tabs-lg.dark button.on{color:#fff;border-color:var(--x-gold)}
+[data-theme=natal] .offers .dots button.on{background:var(--x-gold)}
+[data-theme=natal] .band{background:linear-gradient(var(--x-red) 0 66%,#fff 66%)}
+[data-theme=natal] .band::before{background:var(--x-red)}
+[data-theme=natal] .band-txt,[data-theme=natal] .band-txt h3{background-color:var(--x-green)}
+[data-theme=natal] .band-txt h3 em{color:var(--x-gold)}
+[data-theme=natal] .band-cta{color:var(--x-red)}
+[data-theme=natal] .gf-price .gf-val{background:var(--x-gold)}
+[data-theme=natal] .flag-baru{background:var(--x-green)}
+[data-theme=natal] .flag-eksklusif{background:var(--x-gold);color:#5a3a00}
+[data-theme=natal] .dots button.on{background:var(--x-red)}
+
+/* frame foto produk: daun holly di pojok + pita permen tongkat */
+[data-theme=natal] .pframe{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M4 18c4-1 6-5 6-9 3 2 7 2 9 0-1 4 0 8 3 10-4 1-6 4-6 8-3-2-7-2-10 0 1-4 0-7-2-9z' fill='%23137a3e' stroke='%230a4a24' stroke-width='1.2'/%3E%3Cpath d='M36 6c-4 0-7 3-8 6-2-2-6-3-9-2 2 3 2 7 0 9 3 0 7 1 8 4 1-3 5-5 8-5-2-3-2-8 1-12z' fill='%231f9b53' stroke='%230a4a24' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='20' r='3.4' fill='%23e3122d'/%3E%3Ccircle cx='15.5' cy='23.5' r='3' fill='%23c8102e'/%3E%3Ccircle cx='23' cy='24.5' r='2.8' fill='%23e3122d'/%3E%3C/svg%3E") 12px 12px/40px 32px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.2px) 0 0/18px 18px,
+    radial-gradient(circle at 50% 42%,#fff 0%,#fff 30%,color-mix(in srgb,var(--c) 14%,#fff) 72%,color-mix(in srgb,var(--c) 26%,#fff) 100%)}
+[data-theme=natal] .pframe-sm{background-size:24px 19px,18px 18px,auto;background-position:6px 6px,0 0,0 0}
+[data-theme=natal] .pframe-ribbon{height:11px;background:repeating-linear-gradient(-45deg,#c8102e 0 7px,#fff 7px 14px)}
+[data-theme=natal] .pframe-badge{box-shadow:0 0 0 2px var(--x-red),0 2px 6px rgba(0,0,0,.15)}
+
+/* footer */
+[data-theme=natal] .ftr{position:relative;background:radial-gradient(circle,rgba(255,255,255,.08) 1.6px,transparent 2.2px) 0 0/26px 26px,var(--x-green2)}
+[data-theme=natal] .ftr::before{content:'';position:absolute;left:0;right:0;top:-14px;height:16px;
+  background:radial-gradient(circle at 50% 100%,var(--x-green2) 10px,transparent 10.5px) 0 0/28px 16px repeat-x}
+[data-theme=natal] .ftr-grid a:hover{color:var(--x-gold)}
+[data-theme=natal] .ftr-join b{background:var(--x-red)}
+/* admin: pilihan tema */
+.adm-themes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-theme{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.adm-theme.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(19,133,74,.15)}
+.adm-theme:disabled{cursor:default}
+.adm-theme-sw{display:flex;gap:5px;margin-bottom:4px}
+.adm-theme-sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.adm-theme small{font-size:12.5px;color:var(--ink2)}
+.adm-theme em{position:absolute;top:12px;right:12px;font-style:normal;font-size:12px;font-weight:700;color:var(--green)}
+@media (max-width:480px){.adm-themes{grid-template-columns:1fr}}
+[data-theme=natal] .gf-age{background:var(--x-red)}

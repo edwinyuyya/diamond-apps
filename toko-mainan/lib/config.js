@@ -36,3 +36,15 @@ export const ANNOUNCEMENTS = [
   { text: ['GRATIS ONGKIR untuk belanja di atas Rp1.000.000', 'FREE SHIPPING on orders over Rp1,000,000'], link: ['LIHAT PRODUK', 'VIEW PRODUCTS'], href: '/produk' },
   { text: ['100% produk original & bergaransi -', '100% original & guaranteed products -'], link: ['CARA BELANJA', 'HOW TO SHOP'], href: '/cara-belanja' },
 ];
+
+// Tema tampilan toko: 'normal' atau 'natal'. Bisa diganti owner di /admin/pengaturan;
+// nilai ini hanya dipakai kalau owner belum pernah memilih.
+export const DEFAULT_THEME = 'natal';
+export const THEMES = ['normal', 'natal'];
+
+// Pengumuman bar atas saat tema Natal: [Bahasa Indonesia, English]
+export const ANNOUNCEMENTS_NATAL = [
+  { text: ['🎄 Selamat Natal! Temukan kado terbaik untuk orang tersayang -', '🎄 Merry Christmas! Find the best gifts for your loved ones -'], link: ['BELANJA KADO', 'SHOP GIFTS'], href: '/produk' },
+  { text: ['🎁 GRATIS ONGKIR untuk belanja di atas Rp1.000.000', '🎁 FREE SHIPPING on orders over Rp1,000,000'], link: ['LIHAT PRODUK', 'VIEW PRODUCTS'], href: '/produk' },
+  { text: ['⭐ Kado Natal 100% original, dikemas aman -', '⭐ 100% original Christmas gifts, safely packed -'], link: ['CARA BELANJA', 'HOW TO SHOP'], href: '/cara-belanja' },
+];

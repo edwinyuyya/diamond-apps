@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useStore } from '../lib/store';
-import { ANNOUNCEMENTS } from '../lib/config';
+import { ANNOUNCEMENTS as ANN_NORMAL, ANNOUNCEMENTS_NATAL } from '../lib/config';
 import Logo from './Logo';
 import { useCatalog } from './CatalogProvider';
 import { useLang, LangSwitch } from './LangProvider';
@@ -22,7 +22,19 @@ const SHOP_LINKS = [
 const AGE_LINKS = [['1,5+', '1.5+', '3-5'], ['6+', '6+', '6-8'], ['9+', '9+', '9-12'], ['13+', '13+', '13-17'], ['18+', '18+', '18']];
 const PRICE_SLUGS = ['0-250', '250-500', '500-1000', '1000-2500', '2500'];
 
-export default function Header() {
+// Topi Sinterklas kecil di atas logo (tema Natal)
+const SantaHat = () => (
+  <svg className="santa-hat" viewBox="0 0 64 52" aria-hidden="true">
+    <path d="M8 40 C10 22 22 8 40 8 C50 8 56 14 58 24 C54 20 50 19 47 21 C48 28 47 34 46 40Z" fill="#d6001c" stroke="#7a0010" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M14 26 C18 17 26 12 36 11" stroke="#ff5a6e" strokeWidth="3" strokeLinecap="round" fill="none" opacity=".7" />
+    <rect x="3" y="37" width="48" height="12" rx="6" fill="#fff" stroke="#c9d3df" strokeWidth="2" />
+    <circle cx="57" cy="27" r="6.5" fill="#fff" stroke="#c9d3df" strokeWidth="2" />
+  </svg>
+);
+
+export default function Header({ theme }) {
+  const ANNOUNCEMENTS = theme === 'natal' ? ANNOUNCEMENTS_NATAL : ANN_NORMAL;
+  const natal = theme === 'natal';
   const { categories: CATEGORIES } = useCatalog();
   const { count, wish, setDrawer } = useStore();
   const { lang, t } = useLang();
@@ -74,7 +86,7 @@ export default function Header() {
       <div className="mainbar">
         <div className="wrap mainbar-row">
           <button className="ico-btn burger" onClick={() => setMobile(true)} aria-label="Menu"><IcMenu size={26} /></button>
-          <Logo />
+          <span className="logo-wrap"><Logo />{natal && <SantaHat />}</span>
           <nav className="menu">
             <button className={mega === 'shop' ? 'on' : ''} onMouseEnter={() => setMega('shop')} onClick={() => setMega(mega === 'shop' ? null : 'shop')}>{t('hdr.shop')}</button>
             <Link href="/produk?tag=eksklusif" onMouseEnter={() => setMega(null)}>{t('hdr.exclusive')}</Link>

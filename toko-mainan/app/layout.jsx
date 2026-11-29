@@ -5,6 +5,7 @@ import { STORE } from '../lib/config';
 import { getCatalog } from '../lib/catalog';
 import { getLang } from '../lib/lang-server';
 import { t } from '../lib/i18n';
+import { getSettings } from '../lib/settings';
 
 // Katalog dibaca saat halaman dibuka (bukan saat build), supaya perubahan dari /admin langsung tampil
 export const dynamic = 'force-dynamic';
@@ -21,11 +22,11 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 
 export default async function RootLayout({ children }) {
   const lang = getLang();
-  const catalog = await getCatalog(lang);
+  const [catalog, { theme }] = await Promise.all([getCatalog(lang), getSettings()]);
   return (
-    <html lang={lang}>
+    <html lang={lang} data-theme={theme}>
       <body>
-        <Shell lang={lang} catalog={catalog} footer={<Footer catalog={catalog} lang={lang} />}>{children}</Shell>
+        <Shell lang={lang} theme={theme} catalog={catalog} footer={<Footer catalog={catalog} lang={lang} />}>{children}</Shell>
       </body>
     </html>
   );

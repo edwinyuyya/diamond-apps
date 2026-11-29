@@ -1,13 +1,15 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '../../../../lib/admin-auth';
-import { getSlides, saveSlides, DEFAULT_SLIDES } from '../../../../lib/slides';
+import { getSlides, saveSlides, defaultSlides } from '../../../../lib/slides';
+import { getSettings } from '../../../../lib/settings';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req) {
   const deny = await requireAdmin(req);
   if (deny) return deny;
-  return NextResponse.json({ slides: await getSlides({ fresh: true }), defaults: DEFAULT_SLIDES });
+  const { theme } = await getSettings({ fresh: true });
+  return NextResponse.json({ slides: await getSlides(theme, { fresh: true }), defaults: defaultSlides(theme) });
 }
 
 // Gambar hanya boleh dari banner bawaan atau hasil unggahan admin

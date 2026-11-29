@@ -7,6 +7,7 @@ import GiftFinder from '../components/home/GiftFinder';
 import ProductCard from '../components/ProductCard';
 import { getCatalog } from '../lib/catalog';
 import { getVisibleSlides } from '../lib/slides';
+import { getSettings } from '../lib/settings';
 import { IcRight } from '../components/Icons';
 import { imgUrl } from '../lib/image';
 import FrameTag from '../components/FrameTag';
@@ -40,7 +41,9 @@ const PROMOS = [
 export default async function Home() {
   const lang = getLang();
   const t = (k, v) => tr(lang, k, v);
-  const [{ products: PRODUCTS }, slides] = await Promise.all([getCatalog(lang), getVisibleSlides()]);
+  const { theme } = await getSettings();
+  const natal = theme === 'natal';
+  const [{ products: PRODUCTS }, slides] = await Promise.all([getCatalog(lang), getVisibleSlides(theme)]);
   const popular = [...PRODUCTS].sort((a, b) => b.sold - a.sold);
   const featured = PRODUCTS.filter((p) => ['Baru', 'Eksklusif'].includes(p.badge));
   const sale = PRODUCTS.filter((p) => p.salePrice);
@@ -68,7 +71,7 @@ export default async function Home() {
         <div className="wrap promos">
           {PROMOS.map((p) => (
             <Link key={p.title} href={p.href} className="promo promo-banner" aria-label={t(p.title)}>
-              <img src={imgUrl(`/banner/promo-${p.banner}${lang === 'en' ? '-en' : ''}.webp`, 1200)} alt={t(p.title)} loading="lazy" />
+              <img src={imgUrl(`/banner/promo-${natal ? 'natal-' : ''}${p.banner}${lang === 'en' ? '-en' : ''}.webp`, 1200)} alt={t(p.title)} loading="lazy" />
             </Link>
           ))}
         </div>
