@@ -250,6 +250,53 @@
     .hero2 .h-bl{left:20px;right:20px;bottom:36px;max-width:none}
   }
   @media(prefers-reduced-motion:reduce){.light .glow i,.light .dots{animation:none}.hero2 .h-tl,.hero2 .h-tr,.hero2 .h-bl,.hero2 .h-br{opacity:1;transform:none}}
+
+  /* PAKET */
+  .bill{display:inline-flex;gap:4px;padding:5px;border-radius:14px;border:1px solid var(--line);background:var(--glass);margin-top:22px}
+  .bill button{padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700;color:var(--dim);transition:background .25s,color .25s}
+  .bill button[aria-pressed="true"]{background:#fff;color:#14112b}
+  .bill em{font-style:normal;font-size:11px;font-weight:800;color:#14112b;background:var(--c1);padding:2px 7px;border-radius:99px;margin-left:6px}
+  .pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .pk{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border-radius:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .35s var(--ease),box-shadow .35s}
+  .pk:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(124,58,237,.7)}
+  .pk.hot{border:0;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(140deg,var(--v2),var(--v1) 45%,var(--c1)) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px -30px rgba(124,58,237,.85)}
+  .pk.hot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 50% 0%,rgba(124,58,237,.28),transparent 70%);pointer-events:none}
+  .pk-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:linear-gradient(90deg,var(--v1),var(--c1));color:#fff;white-space:nowrap}
+  .pk h3{font-size:15px;letter-spacing:.22em;font-weight:800;color:var(--v2)}
+  .pk .for{font-size:14px;color:var(--dim);margin:6px 0 20px;min-height:44px}
+  .pk .price{display:flex;align-items:baseline;gap:6px;line-height:1}
+  .pk .price small{font-size:15px;color:var(--dim);font-weight:600}
+  .pk .price b{font-size:46px;font-weight:300;letter-spacing:-.04em}
+  .pk .price i{font-style:normal;font-size:15px;color:var(--dim)}
+  .pk .pnote{font-size:12.5px;color:var(--dim);margin-top:8px;min-height:38px}
+  .pk .pnote s{opacity:.7}
+  .pk .eq{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:13px;font-weight:700;color:var(--c1);background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);padding:6px 12px;border-radius:99px;align-self:flex-start}
+  .pk ul{list-style:none;display:grid;gap:10px;margin:20px 0 24px;font-size:14.5px;flex:1}
+  .pk li{display:grid;grid-template-columns:20px 1fr;gap:8px;color:var(--ink2)}
+  .pk li::before{content:"✓";color:var(--c1);font-weight:800}
+  .pk li.q::before{content:"◆";color:var(--v2);font-size:11px;padding-top:4px}
+  .pk li b{color:#fff}
+  .pk .btn{width:100%}
+  .pk .setup{font-size:12.5px;color:var(--dim);text-align:center;margin-top:10px}
+  .perks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+  .perk{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--glass2);font-size:13px;color:var(--dim);line-height:1.45}
+  .perk b{display:block;color:#fff;font-size:14px;margin:6px 0 2px}
+  .perk span{font-size:20px}
+  .cmp-t{display:flex;justify-content:center;margin-top:34px}
+  .cmp{margin-top:22px;overflow:auto;border-radius:22px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
+  .cmp[hidden]{display:none}
+  .cmp table{width:100%;min-width:720px;border-collapse:collapse;font-size:14px}
+  .cmp th,.cmp td{padding:13px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07)}
+  .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--ink2);position:sticky;left:0;background:#0c0828;z-index:1}
+  .cmp thead th{position:sticky;top:0;background:#0c0828;font-size:13px;letter-spacing:.16em;color:var(--v2);z-index:2}
+  .cmp thead th:first-child{z-index:3}
+  .cmp thead small{display:block;letter-spacing:0;color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+  .cmp tr.grp td{background:rgba(124,58,237,.14);color:#fff;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:left}
+  .cmp tr.grp td:first-child{background:#1a1140}
+  .cmp td.hot{background:rgba(124,58,237,.1)}
+  .cmp .y{color:var(--c1);font-weight:800}.cmp .n{color:rgba(255,255,255,.25)}
+  .pk-fine{font-size:12.5px;color:var(--dim);margin-top:16px;max-width:900px}
+  @media(max-width:980px){.pk-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}.pk.hot{order:-1}.perks{grid-template-columns:1fr 1fr}.pk .for,.pk .pnote{min-height:0}}
 </style>
 </head>
 <body data-hero="robot">
@@ -258,7 +305,7 @@
 
 <header class="nav">
   <a href="#top" aria-label="Nexora — ke atas"><img src="nexora_logo_navbar.png" alt="Nexora"></a>
-  <nav class="lk" aria-label="Menu utama"><a href="#ai">AI Agent</a><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#proses">Cara Kerja</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
+  <nav class="lk" aria-label="Menu utama"><a href="#ai">AI Agent</a><a href="#paket">Paket</a><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#proses">Cara Kerja</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
   <a class="cta" href="https://wa.me/628131888116" target="_blank" rel="noopener">Konsultasi Gratis</a>
 </header>
 
@@ -316,6 +363,56 @@
   </section>
 
 
+
+
+  <!-- PAKET KANTOR VIRTUAL -->
+  <section id="paket" data-shape="3" data-alpha=".5">
+    <div class="wrap">
+      <div class="shead reveal" style="text-align:center">
+        <div class="eyebrow">Paket Kantor Virtual AI</div>
+        <h2 class="sh" style="margin-left:auto;margin-right:auto">Sewa satu tim lengkap, <em>seharga gaji satu staf</em>.</h2>
+        <p class="sub" style="margin:0 auto">Biaya AI, WhatsApp, dan pembuatan konten sudah termasuk. Tanpa tagihan kejutan, tanpa kontrak yang mengikat di depan.</p>
+        <div class="bill" role="group" aria-label="Cara bayar"><button type="button" data-b="m" aria-pressed="true">Bulanan</button><button type="button" data-b="y" aria-pressed="false">Tahunan<em>Gratis 2 bulan</em></button></div>
+      </div>
+      <div class="pk-grid"><article class="pk reveal" style="--d:0s">
+          <h3>BASIC</h3><p class="for">Mulai merapikan jualan & CS tanpa menambah karyawan.</p>
+          <div class="price"><small>Rp</small><b data-m="3,5" data-y="2,92">3,5</b><i>jt / bulan</i></div>
+          <p class="pnote" data-m="Bulan pertama cuma &lt;b&gt;Rp 1,75 jt&lt;/b&gt; (diskon 50%)" data-y="Dibayar tahunan &lt;s&gt;Rp 42 jt&lt;/s&gt; jadi &lt;b&gt;Rp 35 jt&lt;/b&gt;, gratis 2 bulan">Bulan pertama cuma <b>Rp 1,75 jt</b> (diskon 50%)</p>
+          <span class="eq">👥 Setara gaji ±2 staf</span>
+          <ul><li class=""><span>Asisten Owner: tanya apa saja via WhatsApp</span></li><li class=""><span>CS AI membalas & follow-up pelanggan</span></li><li class=""><span>Staf Konten: poster IG terjadwal</span></li><li class=""><span>Laporan kas harian</span></li><li class="q"><span><b>1.000</b> percakapan AI / bulan</span></li><li class="q"><span><b>12</b> poster + <b>4</b> video motion / bulan</span></li></ul>
+          <a class="btn btn-ow" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20paket%20BASIC%20Kantor%20Virtual%20AI.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Konsultasi Gratis</a>
+          <p class="setup" data-m="Biaya pemasangan Rp 7,5 jt · bisa dicicil 3×" data-y="Biaya pemasangan &lt;b&gt;GRATIS&lt;/b&gt; untuk kontrak tahunan">Biaya pemasangan Rp 7,5 jt · bisa dicicil 3×</p>
+        </article><article class="pk reveal hot" style="--d:0.08s"><div class="pk-badge">⭐ Paling laris</div>
+          <h3>PRO</h3><p class="for">Untuk bisnis yang sedang tumbuh dan butuh tim lengkap.</p>
+          <div class="price"><small>Rp</small><b data-m="7,5" data-y="6,25">7,5</b><i>jt / bulan</i></div>
+          <p class="pnote" data-m="Bulan pertama cuma &lt;b&gt;Rp 3,75 jt&lt;/b&gt; (diskon 50%)" data-y="Dibayar tahunan &lt;s&gt;Rp 90 jt&lt;/s&gt; jadi &lt;b&gt;Rp 75 jt&lt;/b&gt;, gratis 2 bulan">Bulan pertama cuma <b>Rp 3,75 jt</b> (diskon 50%)</p>
+          <span class="eq">👥 Setara gaji ±4–5 staf</span>
+          <ul><li class=""><span>Semua di BASIC, plus:</span></li><li class=""><span>Direktur Keuangan lengkap + purchasing dasar</span></li><li class=""><span>Direktur HRD: absensi, izin, KPI, rapor</span></li><li class=""><span>Direktur Marketing: jadwal & target host live</span></li><li class=""><span>Direktur Customer Relation: CRM B2B & B2C</span></li><li class="q"><span><b>3.000</b> percakapan AI · <b>1.000</b> follow-up</span></li><li class="q"><span>IG + TikTok · <b>2</b> video AI / bulan</span></li></ul>
+          <a class="btn btn-w" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20paket%20PRO%20Kantor%20Virtual%20AI.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Konsultasi Gratis</a>
+          <p class="setup" data-m="Biaya pemasangan Rp 15 jt · bisa dicicil 3×" data-y="Biaya pemasangan &lt;b&gt;GRATIS&lt;/b&gt; untuk kontrak tahunan">Biaya pemasangan Rp 15 jt · bisa dicicil 3×</p>
+        </article><article class="pk reveal" style="--d:0.16s">
+          <h3>PRO MAX</h3><p class="for">Perusahaan dengan banyak divisi yang ingin berlari kencang.</p>
+          <div class="price"><small>Rp</small><b data-m="12,5" data-y="10,42">12,5</b><i>jt / bulan</i></div>
+          <p class="pnote" data-m="Bulan pertama cuma &lt;b&gt;Rp 6,25 jt&lt;/b&gt; (diskon 50%)" data-y="Dibayar tahunan &lt;s&gt;Rp 150 jt&lt;/s&gt; jadi &lt;b&gt;Rp 125 jt&lt;/b&gt;, gratis 2 bulan">Bulan pertama cuma <b>Rp 6,25 jt</b> (diskon 50%)</p>
+          <span class="eq">👥 Setara gaji ±6–8 staf</span>
+          <ul><li class=""><span>Semua di PRO, plus:</span></li><li class=""><span>Direktur Bisnis Planner: tren & rencana bulanan</span></li><li class=""><span>Purchasing lengkap + riwayat kualitas supplier</span></li><li class=""><span>Dashboard kantor virtual 3D animasi</span></li><li class=""><span>2 merek & 2 nomor WhatsApp</span></li><li class="q"><span><b>8.000</b> percakapan AI · <b>3.000</b> follow-up</span></li><li class="q"><span>Dukungan di hari yang sama</span></li></ul>
+          <a class="btn btn-ow" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20paket%20PRO%20MAX%20Kantor%20Virtual%20AI.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Konsultasi Gratis</a>
+          <p class="setup" data-m="Biaya pemasangan Rp 25 jt · bisa dicicil 3×" data-y="Biaya pemasangan &lt;b&gt;GRATIS&lt;/b&gt; untuk kontrak tahunan">Biaya pemasangan Rp 25 jt · bisa dicicil 3×</p>
+        </article></div>
+      <div class="perks">
+        <div class="perk reveal"><span>💳</span><b>Cicil 3× tanpa bunga</b>Biaya pemasangan tidak perlu dibayar sekaligus.</div>
+        <div class="perk reveal" style="--d:.06s"><span>🎁</span><b>Bulan pertama 50%</b>Masa adaptasi sambil data Anda dirapikan.</div>
+        <div class="perk reveal" style="--d:.12s"><span>📅</span><b>Bayar tahunan</b>Gratis 2 bulan + biaya pemasangan gratis.</div>
+        <div class="perk reveal" style="--d:.18s"><span>🛡️</span><b>Garansi 30 hari</b>Tidak berjalan sesuai janji? Sewa bulan pertama kembali.</div>
+        <div class="perk reveal" style="--d:.24s"><span>🔔</span><b>Tanpa tagihan kejutan</b>Diberi kabar di 80% kuota, berhenti sendiri saat habis.</div>
+      </div>
+      <div class="cmp-t"><button class="btn btn-o" type="button" id="cmpBtn" aria-expanded="false" aria-controls="cmp">Bandingkan semua fitur ↓</button></div>
+      <div class="cmp" id="cmp" hidden><table>
+        <thead><tr><th scope="col">Fitur</th><th scope="col">BASIC<small>Rp 3,5 jt</small></th><th scope="col">PRO ⭐<small>Rp 7,5 jt</small></th><th scope="col">PRO MAX<small>Rp 12,5 jt</small></th></tr></thead>
+        <tbody><tr class="grp"><td colspan="4">Tim AI</td></tr><tr><td>Asisten Owner via WhatsApp</td><td><span class="y" aria-label="Ya">✓</span></td><td class="hot"><span class="y" aria-label="Ya">✓</span></td><td><span class="y" aria-label="Ya">✓</span></td></tr><tr><td>CS AI (balas & follow-up)</td><td><span class="y" aria-label="Ya">✓</span></td><td class="hot"><span class="y" aria-label="Ya">✓</span></td><td><span class="y" aria-label="Ya">✓</span></td></tr><tr><td>Staf Konten (poster terjadwal)</td><td><span class="y" aria-label="Ya">✓</span></td><td class="hot"><span class="y" aria-label="Ya">✓</span></td><td><span class="y" aria-label="Ya">✓</span></td></tr><tr><td>Direktur Keuangan</td><td>Laporan kas harian</td><td class="hot">Lengkap</td><td>Lengkap</td></tr><tr><td>Purchasing (banding supplier)</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot">Dasar</td><td>Lengkap</td></tr><tr><td>Direktur HRD</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot"><span class="y" aria-label="Ya">✓</span></td><td><span class="y" aria-label="Ya">✓</span></td></tr><tr><td>Direktur Marketing (host live)</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot"><span class="y" aria-label="Ya">✓</span></td><td><span class="y" aria-label="Ya">✓</span></td></tr><tr><td>Direktur Customer Relation (CRM)</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot"><span class="y" aria-label="Ya">✓</span></td><td>+ pipeline B2B</td></tr><tr><td>Direktur Bisnis Planner</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot"><span class="n" aria-label="Tidak">—</span></td><td><span class="y" aria-label="Ya">✓</span></td></tr><tr><td>Dashboard kantor virtual</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot">2D</td><td>3D animasi</td></tr><tr class="grp"><td colspan="4">Kuota per bulan</td></tr><tr><td>Percakapan AI</td><td>1.000</td><td class="hot">3.000</td><td>8.000</td></tr><tr><td>Pesan follow-up keluar</td><td>300</td><td class="hot">1.000</td><td>3.000</td></tr><tr><td>Poster media sosial</td><td>12</td><td class="hot">20</td><td>30</td></tr><tr><td>Video motion</td><td>4</td><td class="hot">8</td><td>12</td></tr><tr><td>Video AI generatif</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot">2</td><td>6</td></tr><tr><td>Akun media sosial</td><td>1 IG</td><td class="hot">IG + TikTok</td><td>2 merek</td></tr><tr><td>Nomor WhatsApp</td><td>1</td><td class="hot">1</td><td>2</td></tr><tr><td>Karyawan dikelola HRD</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot">30 orang</td><td>100 orang</td></tr><tr><td>Penyesuaian fitur</td><td>1 jam</td><td class="hot">3 jam</td><td>8 jam</td></tr><tr><td>Review strategi</td><td><span class="n" aria-label="Tidak">—</span></td><td class="hot">1×/bulan</td><td>2×/bulan</td></tr><tr><td>Respons dukungan</td><td>2 hari kerja</td><td class="hot">1 hari kerja</td><td>Hari yang sama</td></tr><tr class="grp"><td colspan="4">Biaya</td></tr><tr><td>Biaya pemasangan</td><td>Rp 7,5 jt</td><td class="hot">Rp 15 jt</td><td>Rp 25 jt</td></tr><tr><td>Sewa per bulan</td><td>Rp 3,5 jt</td><td class="hot">Rp 7,5 jt</td><td>Rp 12,5 jt</td></tr></tbody></table></div>
+      <p class="pk-fine">“1 percakapan” = obrolan dengan 1 kontak dalam 24 jam, berapa pun jumlah pesannya. Kuota bisa ditambah kapan saja dengan harga transparan, upgrade paket cukup bayar selisih biaya pemasangan. Posting otomatis TikTok aktif setelah aplikasi disetujui TikTok; sebelumnya video dikirim siap unggah. Harga belum termasuk PPN.</p>
+    </div>
+  </section>
 
   <section id="karya" data-shape="2" data-alpha=".55">
     <div class="wrap">
@@ -406,7 +503,7 @@
 <footer>
   <div class="wrap fn">
     <img src="nexora_logo_navbar.png" alt="Nexora">
-    <nav><a href="#ai">AI Agent</a><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#proses">Cara Kerja</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
+    <nav><a href="#ai">AI Agent</a><a href="#paket">Paket</a><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#proses">Cara Kerja</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
     <div>© 2026 Nexora · WhatsApp 08131888116 · Dibuat untuk bisnis Indonesia 🇮🇩</div>
   </div>
 </footer>
@@ -768,6 +865,20 @@ if(renderer){
   }
   loop();
 }
+</script>
+<script>
+(function(){
+  var bs=document.querySelectorAll('.bill button');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-b');
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.querySelectorAll('#paket [data-m]').forEach(function(el){
+      var v=el.getAttribute('data-'+k); if(el.tagName==='B') el.textContent=v; else el.innerHTML=v;
+    });
+  })});
+  var cb=document.getElementById('cmpBtn'),cm=document.getElementById('cmp');
+  if(cb)cb.addEventListener('click',function(){var o=cm.hidden;cm.hidden=!o;cb.setAttribute('aria-expanded',o?'true':'false');cb.textContent=o?'Tutup perbandingan ↑':'Bandingkan semua fitur ↓';});
+})();
 </script>
 </body>
 </html>
