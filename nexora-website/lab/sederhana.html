@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora · Sewa Staf AI untuk Usaha Anda</title>
+<meta name="description" content="Sewa staf AI yang bekerja 24 jam lewat WhatsApp Anda: membalas chat pelanggan, menagih DP, merekap upah, dan memposting Instagram. Mulai Rp1,19 juta per bulan.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../nexora_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaff;--ink:#14112b;--dim:#5d5780;--line:#e9e5f7;--v:#7c3aed;--v2:#a78bfa;--vl:#f3efff;--t:#0d9488;--tl:#e7f8f5;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s;border:2px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--v);color:#fff;box-shadow:0 12px 24px -12px rgba(124,58,237,.8)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 24px -12px rgba(37,211,102,.8)}
+.btn-o{border-color:var(--line);background:#fff}.btn-o:hover{border-color:var(--v2)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(251,250,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+nav.top img{height:22px}nav.top .lk{display:flex;gap:22px;font-size:14.5px;font-weight:600;color:var(--dim);flex:1}nav.top .lk a:hover{color:var(--v)}
+nav.top .btn{padding:10px 16px;font-size:14px}
+@media(max-width:860px){nav.top .lk{display:none}nav.top .wrap{justify-content:space-between}}
+section{padding:84px 0}
+.eb{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--v);background:var(--vl);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.03em;font-weight:800;max-width:780px}
+h2 em{font-style:normal;color:var(--v)}
+.lead{font-size:17px;color:var(--dim);max-width:680px;margin-top:12px}
+.center{text-align:center}.center h2,.center .lead{margin-left:auto;margin-right:auto}
+/* hero */
+.hero{padding:64px 0 30px;text-align:center}
+.hero h1{font-size:clamp(36px,6.2vw,72px);line-height:1.05;letter-spacing:-.045em;font-weight:800;max-width:900px;margin:0 auto}
+.rot{display:block;color:var(--v);min-height:1.1em}@media(max-width:700px){.rot{min-height:2.15em}}
+.rot span{display:inline-block;animation:rin .5s ease}
+@keyframes rin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .lead{margin:22px auto 0;font-size:18.5px;max-width:720px}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.chips span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.hero .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.hero .price-hint{margin-top:16px;font-size:14px;color:var(--dim)}
+/* office */
+.office{padding:20px 0 70px}
+.ofbox{background:#fff;border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 40px 80px -50px rgba(60,30,140,.45)}
+.ofhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 8px 14px;flex-wrap:wrap}
+.ofhead b{font-size:16px}.ofhead .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--t)}
+.ofhead .live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.ofscroll{overflow-x:auto;border-radius:18px;-webkit-overflow-scrolling:touch}
+.ofscroll svg{display:block;width:100%;min-width:880px;height:auto}
+.swipe{display:none;font-size:13px;color:var(--dim);text-align:center;margin-top:8px}
+@media(max-width:900px){.swipe{display:block}}
+svg .wall{stroke:#2e2a4a;stroke-width:7;stroke-linecap:round}
+svg .rl{font:800 13px 'Plus Jakarta Sans';letter-spacing:.08em;text-transform:uppercase;fill:#6b6590}
+svg .desk{fill:#e7d9c4;stroke:#cdb99c;stroke-width:1.5}svg .desk.big{fill:#d8c3a3}
+svg .mon{fill:#1f2937}svg .scr{fill:#60a5fa;animation:scr 2.4s infinite}
+@keyframes scr{0%,100%{fill:#60a5fa}50%{fill:#a78bfa}}
+svg .chair{fill:#cbd5e1}svg .chair.you{fill:#ede9fe;stroke:#7c3aed;stroke-width:3;stroke-dasharray:6 5;animation:spin 14s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+svg .youtxt{font:800 12px 'Plus Jakarta Sans';fill:#7c3aed}
+svg .typing{animation:typ .5s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes typ{to{transform:translateY(-2px)}}
+svg .idle{animation:idl 3s ease-in-out infinite;transform-box:fill-box}@keyframes idl{50%{transform:translateX(-6px)}}
+svg .tag rect{fill:#fff;stroke:#e5e1f5}svg .tag.you rect{fill:#7c3aed;stroke:none}svg .tag.you .tn,svg .tag.you .tr{fill:#fff}
+svg .tn{font:800 14px 'Plus Jakarta Sans';fill:#14112b}svg .tr{font:600 11px 'Plus Jakarta Sans';fill:#6b6590}
+svg .live{fill:#22c55e;animation:blink 1.4s infinite}@keyframes blink{50%{opacity:.3}}
+svg .bub{opacity:0;animation:bub 10s infinite}svg .bub rect,svg .bub path{fill:#14112b}svg .bub text{font:700 12px 'Plus Jakarta Sans';fill:#fff}
+@keyframes bub{0%{opacity:0;transform:translateY(6px)}4%,26%{opacity:1;transform:none}31%,100%{opacity:0;transform:translateY(-4px)}}
+svg .notif{animation:nt 4s infinite}svg .notif rect{fill:#25d366}svg .notif text{font:800 11px 'Plus Jakarta Sans';fill:#fff}
+@keyframes nt{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+svg .small{font:700 11.5px 'Plus Jakarta Sans';fill:#6b6590}svg .note{font:700 13px 'Plus Jakarta Sans';fill:#92400e}
+svg .bar{animation:bw 3s ease-in-out infinite alternate;transform-box:fill-box}@keyframes bw{from{transform:scaleX(.6)}to{transform:scaleX(1)}}
+svg .card{fill:#c4b5fd;animation:mv 7s ease-in-out infinite}@keyframes mv{0%,10%{transform:translateX(0)}30%,40%{transform:translateX(50px)}60%,70%{transform:translateX(100px)}90%,100%{transform:translateX(150px);opacity:.2}}
+svg .tv{animation:tv 1.2s steps(2) infinite}@keyframes tv{0%{fill:#38bdf8}50%{fill:#f472b6}100%{fill:#a3e635}}
+svg .steam{opacity:0;animation:stm 2s ease-out infinite}@keyframes stm{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+svg .lamp{fill:#fde68a;animation:lmp 3s ease-in-out infinite}@keyframes lmp{50%{fill:#fbbf24}}
+svg .ring{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+svg .pad{animation:idl 1.2s ease-in-out infinite}
+.feed{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--vl);font-size:14.5px;min-height:50px}
+.feed b{color:var(--v);white-space:nowrap}.feed span{animation:rin .5s ease}
+.ofnote{font-size:12.5px;color:var(--dim);margin-top:10px;text-align:center}
+/* dulu sekarang */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.vs>div{border-radius:24px;padding:26px}.vs .d{background:#fff;border:1px solid var(--line)}.vs .s{background:var(--ink);color:#fff}
+.vs h3{font-size:19px;margin-bottom:12px}.vs ul{list-style:none;display:grid;gap:11px}
+.vs li{display:grid;grid-template-columns:26px 1fr;font-size:15.5px}.vs .d li::before{content:"✕";color:#e11d48;font-weight:800}.vs .s li::before{content:"✓";color:#5eead4;font-weight:800}
+.vs .foot{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(127,127,160,.4);font-size:14px}.vs .s .foot{color:#ddd6fe}.vs .d .foot{color:var(--dim)}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+/* cocok */
+.fit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.fit div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;font-weight:700;font-size:15px;display:flex;gap:12px;align-items:center}
+.fit span{font-size:26px}@media(max-width:860px){.fit{grid-template-columns:1fr 1fr}}
+/* staf satuan */
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.st{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.st:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px rgba(60,30,140,.5)}
+.st-ic{width:52px;height:52px;border-radius:16px;background:var(--vl);display:grid;place-items:center;font-size:26px}
+.st h3{font-size:19px;margin:14px 0 6px}.st>p{font-size:14.5px;color:var(--dim)}
+.st ul{list-style:none;margin:14px 0;display:grid;gap:7px;font-size:14px;flex:1}.st li::before{content:"✓ ";color:var(--t);font-weight:800}
+.st-pr{display:flex;align-items:baseline;gap:5px}.st-pr small{font-weight:700;color:var(--dim)}.st-pr b{font-size:30px;letter-spacing:-.03em}.st-pr span{color:var(--dim);font-size:14px}
+.st-aw{font-size:13px;color:var(--dim);margin:2px 0 14px}
+@media(max-width:980px){.stgrid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.stgrid{grid-template-columns:1fr}}
+.stnote{margin-top:18px;font-size:14px;color:var(--dim);text-align:center}
+/* paket */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pk article{border-radius:24px;padding:26px;background:#fff;border:1px solid var(--line);position:relative}
+.pk article.hot{border:2px solid var(--v);box-shadow:0 30px 60px -40px rgba(124,58,237,.8)}
+.pk .bdg{position:absolute;top:-13px;left:24px;background:var(--v);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px}
+.pk h3{font-size:13px;letter-spacing:.18em;color:var(--v)}.pk .nm{font-size:21px;font-weight:800;margin:2px 0 8px}
+.pk .pr{font-size:30px;font-weight:800;letter-spacing:-.03em}.pk .pr span{font-size:14px;font-weight:600;color:var(--dim)}
+.pk .aw{font-size:13px;color:var(--dim)}.pk ul{list-style:none;margin:14px 0 18px;display:grid;gap:7px;font-size:14.5px}.pk li::before{content:"✓ ";color:var(--t);font-weight:800}
+.pk .hemat{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--t);background:var(--tl);padding:4px 10px;border-radius:99px}
+@media(max-width:900px){.pk{grid-template-columns:1fr}}
+/* langkah */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}
+.steps b{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--v);color:#fff;font-size:18px;margin-bottom:14px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{font-size:14.5px;color:var(--dim)}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+/* bukti */
+.proof{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:30px}
+.proof .ru{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.proof .ru h3{font-size:22px;margin:8px 0 10px}.proof .ru p{color:#ddd6fe;font-size:15px}.proof .ru ul{list-style:none;margin-top:14px;display:grid;gap:8px;font-size:14.5px}.proof .ru li::before{content:"✓ ";color:#5eead4;font-weight:800}
+.works{display:grid;gap:12px}.works a{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.works a:hover{border-color:var(--v2)}.works span{font-size:26px}.works b{display:block;font-size:15.5px}.works small{color:var(--dim);font-size:13.5px}
+@media(max-width:860px){.proof{grid-template-columns:1fr}}
+/* founder */
+.founder{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.founder blockquote{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.founder blockquote em{font-style:normal;color:var(--v)}.founder p{color:var(--dim);font-size:15.5px;margin-top:12px}
+@media(max-width:860px){.founder{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:820px;margin:30px auto 0;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--v);font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--dim);font-size:15px;margin-top:10px}
+/* cta */
+.final{background:var(--ink);color:#fff;border-radius:32px;padding:56px 28px;text-align:center}
+.final h2{margin:0 auto}.final p{color:#ddd6fe;margin:14px auto 26px;max-width:560px}
+footer{padding:34px 0 90px;text-align:center;font-size:13.5px;color:var(--dim)}
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;font-weight:800;font-size:14px;padding:12px 16px;border-radius:99px;box-shadow:0 16px 30px -12px rgba(37,211,102,.9)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<nav class="top"><div class="wrap"><a href="#"><img src="../nexora_logo_navbar.png" alt="Nexora" style="filter:brightness(0) saturate(100%) invert(10%) sepia(30%) saturate(2000%) hue-rotate(230deg)"></a>
+<div class="lk"><a href="#kantor">Kantor Virtual</a><a href="#staf">Staf AI</a><a href="#paket">Harga</a><a href="#cara">Cara Kerja</a><a href="#faq">Tanya Jawab</a></div>
+<a class="btn btn-wa" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20mau%20konsultasi%20gratis%20soal%20staf%20AI." target="_blank" rel="noopener">Konsultasi Gratis</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eb">Kantor virtual untuk UMKM Indonesia</span>
+<h1>Sewa staf AI untuk usaha Anda, <span class="rot" id="rot"><span>yang membalas chat.</span></span></h1>
+<p class="lead">Mulai <b>Rp1,19 juta per bulan</b> per staf. Mereka bekerja 24 jam lewat WhatsApp Anda. Kami yang memasang, Anda cukup membalas <b>"SETUJU"</b>.</p>
+<div class="chips"><span>📱 Tanpa install aplikasi</span><span>💬 Cukup lewat WhatsApp</span><span>🛠️ Kami yang pasang</span><span>🔐 Data tetap milik Anda</span></div>
+<div class="row"><a class="btn btn-wa" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20mau%20konsultasi%20gratis%20soal%20staf%20AI." target="_blank" rel="noopener">Konsultasi Gratis via WhatsApp</a><a class="btn btn-o" href="#kantor">Lihat kantornya ↓</a></div>
+<p class="price-hint">Konsultasi 60 menit gratis, tanpa kewajiban membeli.</p>
+</div></header>
+
+<section class="office" id="kantor"><div class="wrap">
+<div class="ofbox reveal">
+<div class="ofhead"><b>Kantor Virtual Nexora: begini tim AI Anda bekerja</b><span class="live"><i></i>Bekerja 24 jam</span></div>
+<div class="ofscroll"><svg viewBox="0 0 1200 760" role="img" aria-label="Ilustrasi kantor virtual: ruang direktur, ruang meeting, divisi keuangan, HRD, customer relation, marketing, operasional, ruang santai dengan billiard dan PS5, pantry, dan mushola, berisi staf AI yang sedang bekerja">
+<defs><pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-width="2"/></pattern></defs>
+<rect x="20" y="20" width="280" height="230" fill="#f3efff"/>
+<rect x="20" y="20" width="280" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="34" y="46">Ruang Direktur</text>
+<rect x="300" y="20" width="320" height="230" fill="#eef6ff"/>
+<rect x="300" y="20" width="320" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="314" y="46">Ruang Meeting</text>
+<rect x="620" y="20" width="280" height="230" fill="#effaf3"/>
+<rect x="620" y="20" width="280" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="634" y="46">Divisi Keuangan</text>
+<rect x="900" y="20" width="280" height="230" fill="#fff6ea"/>
+<rect x="900" y="20" width="280" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="914" y="46">Divisi HRD</text>
+<rect x="20" y="250" width="400" height="230" fill="#ecfbf9"/>
+<rect x="20" y="250" width="400" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="34" y="276">Customer Relation</text>
+<rect x="420" y="250" width="380" height="230" fill="#fff0f6"/>
+<rect x="420" y="250" width="380" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="434" y="276">Divisi Marketing</text>
+<rect x="800" y="250" width="380" height="230" fill="#f1f3f9"/>
+<rect x="800" y="250" width="380" height="230" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="814" y="276">Divisi Operasional</text>
+<rect x="20" y="480" width="540" height="260" fill="#fff9e8"/>
+<rect x="20" y="480" width="540" height="260" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="34" y="506">Ruang Santai</text>
+<rect x="560" y="480" width="220" height="260" fill="#f6f1ea"/>
+<rect x="560" y="480" width="220" height="260" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="574" y="506">Pantry</text>
+<rect x="780" y="480" width="400" height="260" fill="#eef8ef"/>
+<rect x="780" y="480" width="400" height="260" fill="url(#tile)" opacity=".5"/>
+<text class="rl" x="794" y="506">Mushola</text>
+<line x1="20" y1="20" x2="1180" y2="20" class="wall"/>
+<line x1="20" y1="740" x2="1180" y2="740" class="wall"/>
+<line x1="20" y1="20" x2="20" y2="740" class="wall"/>
+<line x1="1180" y1="20" x2="1180" y2="740" class="wall"/>
+<line x1="300" y1="20" x2="300" y2="110" class="wall"/>
+<line x1="300" y1="170" x2="300" y2="250" class="wall"/>
+<line x1="620" y1="20" x2="620" y2="110" class="wall"/>
+<line x1="620" y1="170" x2="620" y2="250" class="wall"/>
+<line x1="900" y1="20" x2="900" y2="110" class="wall"/>
+<line x1="900" y1="170" x2="900" y2="250" class="wall"/>
+<line x1="20" y1="250" x2="130" y2="250" class="wall"/>
+<line x1="190" y1="250" x2="430" y2="250" class="wall"/>
+<line x1="490" y1="250" x2="760" y2="250" class="wall"/>
+<line x1="820" y1="250" x2="1050" y2="250" class="wall"/>
+<line x1="1110" y1="250" x2="1180" y2="250" class="wall"/>
+<line x1="420" y1="250" x2="420" y2="330" class="wall"/>
+<line x1="420" y1="400" x2="420" y2="480" class="wall"/>
+<line x1="800" y1="250" x2="800" y2="330" class="wall"/>
+<line x1="800" y1="400" x2="800" y2="480" class="wall"/>
+<line x1="20" y1="480" x2="240" y2="480" class="wall"/>
+<line x1="300" y1="480" x2="620" y2="480" class="wall"/>
+<line x1="680" y1="480" x2="900" y2="480" class="wall"/>
+<line x1="960" y1="480" x2="1180" y2="480" class="wall"/>
+<line x1="560" y1="480" x2="560" y2="580" class="wall"/>
+<line x1="560" y1="650" x2="560" y2="740" class="wall"/>
+<line x1="780" y1="480" x2="780" y2="580" class="wall"/>
+<line x1="780" y1="650" x2="780" y2="740" class="wall"/>
+<rect x="120" y="52" width="150" height="52" rx="8" class="desk big"/>
+<rect x="165" y="58" width="60" height="10" rx="2" class="mon"/><rect x="167" y="60" width="56" height="6" rx="1" class="scr"/>
+<circle id="kursi" cx="195" cy="124" r="20" class="chair you"/>
+<text x="195" y="129" text-anchor="middle" class="youtxt">Anda</text>
+<g class="tag you"><rect x="128" y="150" width="162" height="38" rx="10"/><text x="209" y="167" text-anchor="middle" class="tn">Kursi Anda</text><text x="209" y="181" text-anchor="middle" class="tr">Direktur · cukup bilang SETUJU</text></g>
+<g class="plant"><circle cx="276" cy="226" r="14" fill="#86efac"/><circle cx="270" cy="220" r="8" fill="#4ade80"/></g>
+<g class="notif"><rect x="196" y="24" width="96" height="24" rx="12"/><text x="244" y="40" text-anchor="middle">3 butuh SETUJU</text></g>
+<ellipse cx="460" cy="150" rx="95" ry="42" class="desk"/>
+<circle cx="390" cy="118" r="9" class="chair"/>
+<circle cx="430" cy="105" r="9" class="chair"/>
+<circle cx="490" cy="105" r="9" class="chair"/>
+<circle cx="530" cy="118" r="9" class="chair"/>
+<circle cx="390" cy="182" r="9" class="chair"/>
+<circle cx="430" cy="195" r="9" class="chair"/>
+<circle cx="490" cy="195" r="9" class="chair"/>
+<circle cx="530" cy="182" r="9" class="chair"/>
+<rect x="560" y="60" width="10" height="100" rx="3" fill="#334155"/>
+<g class="slide"><rect x="565" y="64" width="0" height="0"/></g>
+<rect x="330" y="44" width="120" height="8" rx="3" fill="#334155"/>
+<rect x="334" y="45" width="112" height="6" rx="1" class="scr"/>
+<g class="idle" style="animation-delay:0.2s">
+<ellipse cx="585" cy="122" rx="20" ry="13" fill="#2563eb"/>
+<circle cx="585" cy="108" r="11" fill="#f2c9a0"/><path d="M574 106 a11 11 0 0 1 22 0 q-11 -7 -22 0z" fill="#1f2937"/>
+</g>
+<g class="tag"><rect x="525.5" y="128" width="119.0" height="38" rx="10"/>
+<circle cx="537.5" cy="141" r="4" class="live"/>
+<text x="547.5" y="145" class="tn">Arif</text><text x="535.5" y="159" class="tr">Perencana Usaha</text></g>
+<g class="bub" style="animation-delay:7s"><rect x="324.8" y="48" width="270.4" height="26" rx="13"/><path d="M454 74 l6 7 l6 -7z"/><text x="460" y="65.5" text-anchor="middle">Ide bulan ini: paket seragam sekolah</text></g>
+<rect x="640" y="82" width="110" height="46" rx="6" class="desk"/>
+<rect x="669.0" y="88" width="52" height="8" rx="2" class="mon"/>
+<rect x="671.0" y="89.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="652" y="106" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.13s">
+<ellipse cx="695" cy="162" rx="20" ry="13" fill="#059669"/>
+<circle cx="695" cy="148" r="13" fill="#a78bfa"/><circle cx="695" cy="150" r="8.5" fill="#f2c9a0"/>
+</g>
+<g class="tag"><rect x="642.1" y="174" width="105.8" height="38" rx="10"/>
+<circle cx="654.1" cy="187" r="4" class="live"/>
+<text x="664.1" y="191" class="tn">Rina</text><text x="652.1" y="205" class="tr">Staf Keuangan</text></g>
+<g class="bub" style="animation-delay:1s"><rect x="618.45" y="48" width="153.1" height="26" rx="13"/><path d="M689 74 l6 7 l6 -7z"/><text x="695" y="65.5" text-anchor="middle">DP Rp4,5 jt masuk ✓</text></g>
+<rect x="770" y="82" width="110" height="46" rx="6" class="desk"/>
+<rect x="799.0" y="88" width="52" height="8" rx="2" class="mon"/>
+<rect x="801.0" y="89.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="782" y="106" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.52s">
+<ellipse cx="825" cy="162" rx="20" ry="13" fill="#059669"/>
+<circle cx="825" cy="148" r="11" fill="#f2c9a0"/><path d="M814 146 a11 11 0 0 1 22 0 q-11 -7 -22 0z" fill="#111827"/>
+</g>
+<g class="tag"><rect x="765.5" y="174" width="119.0" height="38" rx="10"/>
+<circle cx="777.5" cy="187" r="4" class="live"/>
+<text x="787.5" y="191" class="tn">Bayu</text><text x="775.5" y="205" class="tr">Pembelian Bahan</text></g>
+<g class="bub" style="animation-delay:4s"><rect x="720.85" y="48" width="208.3" height="26" rx="13"/><path d="M819 74 l6 7 l6 -7z"/><text x="825" y="65.5" text-anchor="middle">3 pemasok kain dibandingkan</text></g>
+<rect x="920" y="82" width="110" height="46" rx="6" class="desk"/>
+<rect x="949.0" y="88" width="52" height="8" rx="2" class="mon"/>
+<rect x="951.0" y="89.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="932" y="106" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.9750000000000001s">
+<ellipse cx="975" cy="162" rx="20" ry="13" fill="#d97706"/>
+<circle cx="975" cy="148" r="13" fill="#f9a8d4"/><circle cx="975" cy="150" r="8.5" fill="#f2c9a0"/>
+</g>
+<g class="tag"><rect x="938.5" y="174" width="73.0" height="38" rx="10"/>
+<circle cx="950.5" cy="187" r="4" class="live"/>
+<text x="960.5" y="191" class="tn">Wulan</text><text x="948.5" y="205" class="tr">Staf HRD</text></g>
+<g class="bub" style="animation-delay:7.5s"><rect x="863.95" y="48" width="222.10000000000002" height="26" rx="13"/><path d="M969 74 l6 7 l6 -7z"/><text x="975" y="65.5" text-anchor="middle">Upah borongan minggu ini siap</text></g>
+<g class="board"><rect x="1060" y="64" width="96" height="120" rx="6" fill="#fff" stroke="#e5e7eb"/>
+<rect x="1070" y="72" width="40" height="7" rx="3" fill="#fcd34d" class="bar" style="animation-delay:0.0s"/><circle cx="1146" cy="75" r="4" fill="#22c55e"/>
+<rect x="1070" y="89" width="63" height="7" rx="3" fill="#fcd34d" class="bar" style="animation-delay:0.4s"/><circle cx="1146" cy="92" r="4" fill="#22c55e"/>
+<rect x="1070" y="106" width="50" height="7" rx="3" fill="#fcd34d" class="bar" style="animation-delay:0.8s"/><circle cx="1146" cy="109" r="4" fill="#22c55e"/>
+<rect x="1070" y="123" width="73" height="7" rx="3" fill="#fcd34d" class="bar" style="animation-delay:1.2000000000000002s"/><circle cx="1146" cy="126" r="4" fill="#22c55e"/>
+<rect x="1070" y="140" width="60" height="7" rx="3" fill="#fcd34d" class="bar" style="animation-delay:1.6s"/><circle cx="1146" cy="143" r="4" fill="#22c55e"/>
+<rect x="1070" y="157" width="47" height="7" rx="3" fill="#fcd34d" class="bar" style="animation-delay:2.0s"/><circle cx="1146" cy="160" r="4" fill="#22c55e"/>
+<text x="1108" y="196" text-anchor="middle" class="small">Absensi hari ini</text></g>
+<rect x="40" y="318" width="110" height="46" rx="6" class="desk"/>
+<rect x="69.0" y="324" width="52" height="8" rx="2" class="mon"/>
+<rect x="71.0" y="325.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="52" y="342" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.0s">
+<ellipse cx="95" cy="398" rx="20" ry="13" fill="#0d9488"/>
+<circle cx="95" cy="384" r="13" fill="#5eead4"/><circle cx="95" cy="386" r="8.5" fill="#f2c9a0"/>
+</g>
+<g class="tag"><rect x="38.800000000000004" y="410" width="112.39999999999999" height="38" rx="10"/>
+<circle cx="50.800000000000004" cy="423" r="4" class="live"/>
+<text x="60.800000000000004" y="427" class="tn">Sari</text><text x="48.800000000000004" y="441" class="tr">CS &amp; Penjualan</text></g>
+<g class="bub" style="animation-delay:0s"><rect x="1.1999999999999886" y="284" width="187.60000000000002" height="26" rx="13"/><path d="M89 310 l6 7 l6 -7z"/><text x="95" y="301.5" text-anchor="middle">Halo Kak, 200 pcs bisa ✓</text></g>
+<rect x="170" y="318" width="110" height="46" rx="6" class="desk"/>
+<rect x="199.0" y="324" width="52" height="8" rx="2" class="mon"/>
+<rect x="201.0" y="325.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="182" y="342" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.39s">
+<ellipse cx="225" cy="398" rx="20" ry="13" fill="#0d9488"/>
+<circle cx="225" cy="384" r="11" fill="#f2c9a0"/><path d="M214 382 a11 11 0 0 1 22 0 q-11 -7 -22 0z" fill="#1f2937"/>
+</g>
+<g class="tag"><rect x="172.1" y="410" width="105.8" height="38" rx="10"/>
+<circle cx="184.1" cy="423" r="4" class="live"/>
+<text x="194.1" y="427" class="tn">Dimas</text><text x="182.1" y="441" class="tr">Pesan Susulan</text></g>
+<g class="bub" style="animation-delay:3s"><rect x="124.3" y="284" width="201.4" height="26" rx="13"/><path d="M219 310 l6 7 l6 -7z"/><text x="225" y="301.5" text-anchor="middle">Pesan susulan H+3 terkirim</text></g>
+<rect x="300" y="318" width="110" height="46" rx="6" class="desk"/>
+<rect x="329.0" y="324" width="52" height="8" rx="2" class="mon"/>
+<rect x="331.0" y="325.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="312" y="342" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.78s">
+<ellipse cx="355" cy="398" rx="20" ry="13" fill="#0d9488"/>
+<circle cx="355" cy="384" r="11" fill="#f2c9a0"/><path d="M344 382 a11 11 0 0 1 22 0 q-11 -7 -22 0z" fill="#78350f"/>
+</g>
+<g class="tag"><rect x="318.5" y="410" width="73.0" height="38" rx="10"/>
+<circle cx="330.5" cy="423" r="4" class="live"/>
+<text x="340.5" y="427" class="tn">Putri</text><text x="328.5" y="441" class="tr">CS Malam</text></g>
+<g class="bub" style="animation-delay:6s"><rect x="268.1" y="284" width="173.8" height="26" rx="13"/><path d="M349 310 l6 7 l6 -7z"/><text x="355" y="301.5" text-anchor="middle">Chat jam 23.47 dibalas</text></g>
+<rect x="440" y="318" width="110" height="46" rx="6" class="desk"/>
+<rect x="469.0" y="324" width="52" height="8" rx="2" class="mon"/>
+<rect x="471.0" y="325.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="452" y="342" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.234s">
+<ellipse cx="495" cy="398" rx="20" ry="13" fill="#db2777"/>
+<circle cx="495" cy="384" r="11" fill="#f2c9a0"/><path d="M484 382 a11 11 0 0 1 22 0 q-11 -7 -22 0z" fill="#111827"/>
+</g>
+<g class="tag"><rect x="435.5" y="410" width="119.0" height="38" rx="10"/>
+<circle cx="447.5" cy="423" r="4" class="live"/>
+<text x="457.5" y="427" class="tn">Raka</text><text x="445.5" y="441" class="tr">Konten &amp; Desain</text></g>
+<g class="bub" style="animation-delay:1.8s"><rect x="394.3" y="284" width="201.4" height="26" rx="13"/><path d="M489 310 l6 7 l6 -7z"/><text x="495" y="301.5" text-anchor="middle">Poster jadi, tunggu SETUJU</text></g>
+<rect x="570" y="318" width="110" height="46" rx="6" class="desk"/>
+<rect x="599.0" y="324" width="52" height="8" rx="2" class="mon"/>
+<rect x="601.0" y="325.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="582" y="342" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.65s">
+<ellipse cx="625" cy="398" rx="20" ry="13" fill="#db2777"/>
+<circle cx="625" cy="384" r="13" fill="#c4b5fd"/><circle cx="625" cy="386" r="8.5" fill="#f2c9a0"/>
+</g>
+<g class="tag"><rect x="558.9" y="410" width="132.2" height="38" rx="10"/>
+<circle cx="570.9" cy="423" r="4" class="live"/>
+<text x="580.9" y="427" class="tn">Laras</text><text x="568.9" y="441" class="tr">Laporan Host Live</text></g>
+<g class="bub" style="animation-delay:5s"><rect x="517.4" y="284" width="215.20000000000002" height="26" rx="13"/><path d="M619 310 l6 7 l6 -7z"/><text x="625" y="301.5" text-anchor="middle">Omzet live tertinggi: Host B</text></g>
+<g class="ring"><circle cx="740" cy="330" r="20" fill="none" stroke="#f472b6" stroke-width="6"/><circle cx="740" cy="330" r="6" fill="#111827"/></g>
+<rect x="820" y="318" width="110" height="46" rx="6" class="desk"/>
+<rect x="849.0" y="324" width="52" height="8" rx="2" class="mon"/>
+<rect x="851.0" y="325.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="832" y="342" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.28600000000000003s">
+<ellipse cx="875" cy="398" rx="20" ry="13" fill="#475569"/>
+<circle cx="875" cy="384" r="11" fill="#f2c9a0"/><path d="M864 382 a11 11 0 0 1 22 0 q-11 -7 -22 0z" fill="#1f2937"/>
+</g>
+<g class="tag"><rect x="815.5" y="410" width="119.0" height="38" rx="10"/>
+<circle cx="827.5" cy="423" r="4" class="live"/>
+<text x="837.5" y="427" class="tn">Joko</text><text x="825.5" y="441" class="tr">Jadwal Produksi</text></g>
+<g class="bub" style="animation-delay:2.2s"><rect x="788.1" y="284" width="173.8" height="26" rx="13"/><path d="M869 310 l6 7 l6 -7z"/><text x="875" y="301.5" text-anchor="middle">Order #112 masuk jahit</text></g>
+<g><rect x="955" y="292" width="205" height="120" rx="6" fill="#fff" stroke="#e5e7eb"/>
+<text x="970" y="310" class="small">Potong</text>
+<text x="1020" y="310" class="small">Jahit</text>
+<text x="1070" y="310" class="small">Sablon</text>
+<text x="1120" y="310" class="small">Kirim</text>
+<rect x="965" y="320" width="38" height="18" rx="4" class="card" style="animation-delay:0.0s"/>
+<rect x="965" y="346" width="38" height="18" rx="4" class="card" style="animation-delay:2.3s"/>
+<rect x="965" y="372" width="38" height="18" rx="4" class="card" style="animation-delay:4.6s"/>
+<text x="1058" y="430" text-anchor="middle" class="small">Papan produksi</text></g>
+<rect x="60" y="540" width="200" height="110" rx="14" fill="#166534"/><rect x="68" y="548" width="184" height="94" rx="10" fill="#15803d"/>
+<circle cx="68" cy="548" r="7" fill="#052e16"/>
+<circle cx="160" cy="548" r="7" fill="#052e16"/>
+<circle cx="252" cy="548" r="7" fill="#052e16"/>
+<circle cx="68" cy="642" r="7" fill="#052e16"/>
+<circle cx="160" cy="642" r="7" fill="#052e16"/>
+<circle cx="252" cy="642" r="7" fill="#052e16"/>
+<circle r="7" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M110 600 L220 570 L200 630 L95 590 Z"/></circle>
+<circle cx="190" cy="590" r="7" fill="#dc2626"/><circle cx="205" cy="602" r="7" fill="#facc15"/><circle cx="195" cy="612" r="7" fill="#1d4ed8"/>
+<rect x="80" y="660" width="170" height="6" rx="3" fill="#92400e" transform="rotate(-12 165 663)"/>
+<text x="160" y="700" text-anchor="middle" class="small">Meja billiard</text>
+<rect x="330" y="512" width="190" height="14" rx="4" fill="#111827"/><rect x="336" y="500" width="178" height="12" rx="3" class="tv"/>
+<rect x="400" y="532" width="46" height="18" rx="5" fill="#f8fafc" stroke="#cbd5e1"/><text x="423" y="545" text-anchor="middle" class="small">PS5</text>
+<rect x="320" y="620" width="210" height="52" rx="16" fill="#a78bfa"/><rect x="330" y="610" width="190" height="22" rx="10" fill="#c4b5fd"/>
+<g class="pad"><rect x="400" y="576" width="40" height="20" rx="9" fill="#e2e8f0" stroke="#94a3b8"/></g>
+<text x="425" y="700" text-anchor="middle" class="small">TV, PS5 &amp; sofa</text>
+<text x="290" y="728" text-anchor="middle" class="note">Untuk tim manusia Anda. Staf AI tidak pernah istirahat 😉</text>
+<rect x="580" y="510" width="180" height="40" rx="6" class="desk"/><rect x="600" y="500" width="34" height="40" rx="5" fill="#334155"/>
+<path class="steam" style="animation-delay:0.0s" d="M612 498 q-5 -10 0 -20 q5 -10 0 -20" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<path class="steam" style="animation-delay:0.6s" d="M618 498 q-5 -10 0 -20 q5 -10 0 -20" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<path class="steam" style="animation-delay:1.2s" d="M624 498 q-5 -10 0 -20 q5 -10 0 -20" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="670" cy="620" r="34" class="desk"/>
+<circle cx="670" cy="572" r="10" class="chair"/>
+<circle cx="670" cy="668" r="10" class="chair"/>
+<circle cx="622" cy="620" r="10" class="chair"/>
+<circle cx="718" cy="620" r="10" class="chair"/>
+<text x="670" y="700" text-anchor="middle" class="small">Kopi &amp; teh</text>
+<rect x="820" y="540" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="826" y="546" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M840 562 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="906" y="540" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="912" y="546" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M926 562 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="992" y="540" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="998" y="546" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M1012 562 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="1078" y="540" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="1084" y="546" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M1098 562 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="820" y="632" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="826" y="638" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M840 654 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="906" y="632" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="912" y="638" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M926 654 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="992" y="632" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="998" y="638" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M1012 654 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="1078" y="632" width="64" height="76" rx="6" fill="#16a34a" opacity=".85"/><rect x="1084" y="638" width="52" height="64" rx="4" fill="none" stroke="#bbf7d0" stroke-width="2"/><path d="M1098 654 q12 -16 24 0" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+<rect x="1160" y="520" width="12" height="190" rx="3" fill="#a16207"/>
+<circle cx="1100" cy="505" r="9" class="lamp"/>
+<text x="980" y="728" text-anchor="middle" class="small">Arah kiblat ⟶</text>
+<rect x="34" y="120" width="64" height="40" rx="6" class="desk"/>
+<rect x="40.0" y="126" width="52" height="8" rx="2" class="mon"/>
+<rect x="42.0" y="127.5" width="48" height="5" rx="1" class="scr"/>
+<rect x="46" y="144" width="18" height="10" rx="2" fill="#fff" opacity=".8"/>
+<g class="typing" style="animation-delay:0.3s">
+<ellipse cx="66" cy="190" rx="20" ry="13" fill="#7c3aed"/>
+<circle cx="66" cy="176" r="13" fill="#7c3aed"/><circle cx="66" cy="178" r="8.5" fill="#f2c9a0"/>
+</g>
+<g class="tag"><rect x="20.700000000000003" y="198" width="158.6" height="38" rx="10"/>
+<circle cx="32.7" cy="211" r="4" class="live"/>
+<text x="42.7" y="215" class="tn">Nara</text><text x="30.700000000000003" y="229" class="tr">Asisten Pribadi Owner</text></g>
+<g class="bub" style="animation-delay:8s"><rect x="15.849999999999994" y="84" width="208.3" height="26" rx="13"/><path d="M114 110 l6 7 l6 -7z"/><text x="120" y="101.5" text-anchor="middle">Laporan pagi terkirim 06.30</text></g>
+<g class="fly"><circle r="9" fill="#25d366"/><path d="M-4 -1 h8 M-4 2 h5" stroke="#fff" stroke-width="1.6"/><animateMotion dur="6s" begin="0s" repeatCount="indefinite" path="M 95 380 C 120 300, 160 230, 190 150"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6s" begin="0s" repeatCount="indefinite"/></g>
+<g class="fly"><circle r="9" fill="#25d366"/><path d="M-4 -1 h8 M-4 2 h5" stroke="#fff" stroke-width="1.6"/><animateMotion dur="6s" begin="2s" repeatCount="indefinite" path="M 690 130 C 520 60, 320 110, 215 120"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6s" begin="2s" repeatCount="indefinite"/></g>
+<g class="fly"><circle r="9" fill="#25d366"/><path d="M-4 -1 h8 M-4 2 h5" stroke="#fff" stroke-width="1.6"/><animateMotion dur="6s" begin="4s" repeatCount="indefinite" path="M 470 380 C 380 300, 280 220, 205 140"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6s" begin="4s" repeatCount="indefinite"/></g>
+</svg></div>
+<p class="swipe">Geser ke samping untuk melihat seluruh kantor →</p>
+<div class="feed"><b>Baru saja:</b><span id="feed">Nara mengirim laporan pagi ke Anda.</span></div>
+</div>
+<p class="ofnote">Ilustrasi. Staf AI bekerja di sistem dan WhatsApp Anda; nama dan contoh pesan hanya gambaran.</p>
+</div></section>
+
+<section><div class="wrap center">
+<span class="eb">Dulu vs sekarang</span>
+<h2>Pekerjaan yang dulu menyita waktu Anda, <em>sekarang dikerjakan staf AI.</em></h2>
+<div class="vs" style="text-align:left">
+<div class="d reveal"><h3>😮‍💨 Dulu, semua serba manual</h3><ul>
+<li>Membalas chat pelanggan sampai larut malam</li><li>Penawaran terkirim, lalu lupa ditanyakan lagi</li><li>Nota DP terselip, piutang baru ketahuan akhir bulan</li><li>Sabtu sore habis untuk menghitung upah dengan kalkulator</li><li>Mau tahu omzet harus menelepon admin dulu</li></ul>
+<p class="foot">Satu admin: ±Rp2,5–5 juta per bulan, bekerja 8 jam sehari.</p></div>
+<div class="s reveal"><h3>😌 Sekarang, dibantu staf AI</h3><ul>
+<li>Chat dibalas dalam 5 menit, siang maupun malam</li><li>Pesan susulan otomatis 1, 3, dan 7 hari setelah penawaran</li><li>DP ditagih tepat waktu, laporan uang masuk tiap pagi</li><li>Upah borongan terekap sendiri</li><li>Tanya "omzet kemarin?" di WhatsApp, langsung dijawab</li></ul>
+<p class="foot">Satu staf AI: mulai Rp1,19 juta per bulan, bekerja 24 jam. Karyawan Anda tetap, pekerjaannya jadi lebih ringan.</p></div>
+</div></div></section>
+
+<section style="padding-top:20px"><div class="wrap center">
+<span class="eb">Cocok untuk</span><h2>Usaha apa pun yang <em>masih banyak urusan manualnya.</em></h2>
+<div class="fit">
+<div class="reveal"><span>🍜</span>Resto &amp; kafe</div><div class="reveal"><span>👕</span>Konveksi &amp; garment</div><div class="reveal"><span>❄️</span>Servis AC &amp; bengkel</div><div class="reveal"><span>🛍️</span>Toko online &amp; reseller</div>
+<div class="reveal"><span>💇</span>Klinik &amp; salon</div><div class="reveal"><span>🧘</span>Studio &amp; kelas</div><div class="reveal"><span>🏗️</span>Distributor &amp; toko bangunan</div><div class="reveal"><span>💼</span>Jasa &amp; agensi</div>
+</div></div></section>
+
+<section id="staf"><div class="wrap center">
+<span class="eb">Mulai dari satu staf</span><h2>Pilih staf AI yang <em>paling Anda butuhkan dulu.</em></h2>
+<p class="lead">Tidak perlu langsung satu tim. Mulai dari satu staf, tambah kapan saja.</p>
+<div class="stgrid" style="text-align:left"><article class="st"><div class="st-ic">🤝</div><h3>Staf CS & Penjualan</h3><p>Membalas chat pelanggan siang dan malam, mencatat setiap calon pembeli, dan mengirim pesan susulan untuk penawaran yang belum dijawab.</p><ul><li>1.000 chat dibalas AI per bulan</li><li>300 calon pembeli dihubungi ulang</li><li>Pertanyaan rumit diteruskan ke tim Anda</li></ul>
+<div class="st-pr"><small>Rp</small><b>1.790.000</b><span>/ bulan</span></div><p class="st-aw">Biaya awal Rp2.500.000 (sekali bayar)</p>
+<a class="btn btn-o" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20sewa%20Staf%20CS%20%26%20Penjualan.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya CS & Penjualan</a></article><article class="st"><div class="st-ic">🧠</div><h3>Asisten Pribadi Owner</h3><p>Tanya "omzet kemarin berapa?" atau "siapa yang belum bayar?" lewat WhatsApp, langsung dijawab. Laporan pagi masuk sebelum jam 7.</p><ul><li>Tanya jawab data usaha lewat WhatsApp</li><li>Laporan pagi setiap hari</li><li>Pengingat jadwal & tagihan</li></ul>
+<div class="st-pr"><small>Rp</small><b>1.190.000</b><span>/ bulan</span></div><p class="st-aw">Biaya awal Rp1.500.000 (sekali bayar)</p>
+<a class="btn btn-o" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20sewa%20Asisten%20Pribadi%20Owner.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya Asisten Pribadi Owner</a></article><article class="st"><div class="st-ic">🎨</div><h3>Staf Konten</h3><p>Membuat poster dari foto produk asli dan memposting ke Instagram sesuai jadwal, setelah Anda balas SETUJU.</p><ul><li>12 poster + 4 video pendek per bulan</li><li>Posting terjadwal di 1 akun Instagram</li><li>Rencana konten mingguan</li></ul>
+<div class="st-pr"><small>Rp</small><b>1.290.000</b><span>/ bulan</span></div><p class="st-aw">Biaya awal Rp1.500.000 (sekali bayar)</p>
+<a class="btn btn-o" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20sewa%20Staf%20Konten.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya Konten</a></article><article class="st"><div class="st-ic">💰</div><h3>Staf Keuangan</h3><p>Mencatat uang masuk dan keluar, menagih DP dan pelunasan tepat waktu, dan merangkum laba rugi tiap bulan.</p><ul><li>Laporan uang harian</li><li>Penagihan DP, pelunasan & piutang</li><li>Laporan laba rugi bulanan</li></ul>
+<div class="st-pr"><small>Rp</small><b>2.490.000</b><span>/ bulan</span></div><p class="st-aw">Biaya awal Rp3.500.000 (sekali bayar)</p>
+<a class="btn btn-o" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20sewa%20Staf%20Keuangan.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya Keuangan</a></article><article class="st"><div class="st-ic">👷</div><h3>Staf HRD</h3><p>Mencatat absensi dan izin lewat WhatsApp, merekap upah borongan atau gaji, dan menyiapkan penilaian kerja bulanan.</p><ul><li>Sampai 30 karyawan</li><li>Absensi, izin & lembur</li><li>Rekap upah & penilaian bulanan</li></ul>
+<div class="st-pr"><small>Rp</small><b>1.790.000</b><span>/ bulan</span></div><p class="st-aw">Biaya awal Rp2.500.000 (sekali bayar)</p>
+<a class="btn btn-o" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20sewa%20Staf%20HRD.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya HRD</a></article><article class="st"><div class="st-ic">🎥</div><h3>Staf Marketing Live</h3><p>Menyusun jadwal dan target host live, lalu merangkum omzet tiap host supaya jelas siapa yang paling menghasilkan.</p><ul><li>Jadwal & target host live</li><li>Laporan omzet per host</li><li>Naskah pembuka live</li></ul>
+<div class="st-pr"><small>Rp</small><b>1.290.000</b><span>/ bulan</span></div><p class="st-aw">Biaya awal Rp1.500.000 (sekali bayar)</p>
+<a class="btn btn-o" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20sewa%20Staf%20Marketing%20Live.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya Marketing Live</a></article></div>
+<p class="stnote">Biaya pesan WhatsApp dibayar langsung ke Meta dari nomor atas nama usaha Anda, tanpa tambahan dari kami. Kontrak minimal 6 bulan untuk staf satuan.</p>
+</div></section>
+
+<section id="paket" style="padding-top:20px"><div class="wrap center">
+<span class="eb">Lebih hemat</span><h2>Atau sewa <em>satu tim lengkap.</em></h2>
+<p class="lead">Semakin banyak staf, semakin hemat dibanding sewa satuan.</p>
+<div class="pk" style="text-align:left">
+<article class="reveal"><h3>BASIC</h3><div class="nm">Rapi Jualan</div><div class="pr">Rp3,9 jt <span>/ bulan</span></div><p class="aw">Biaya awal Rp7,5 jt, bisa dicicil 3×</p><span class="hemat">Hemat ±10% dari satuan</span>
+<ul><li>Asisten Pribadi Owner</li><li>Staf CS &amp; Penjualan</li><li>Staf Konten</li><li>Laporan uang harian</li></ul><a class="btn btn-o" style="width:100%" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20paket%20BASIC.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya paket BASIC</a></article>
+<article class="hot reveal"><span class="bdg">⭐ Paling banyak dipilih</span><h3>PRO</h3><div class="nm">Usaha Terkendali</div><div class="pr">Rp7,5 jt <span>/ bulan</span></div><p class="aw">Biaya awal Rp15 jt, bisa dicicil 3×</p><span class="hemat">Hemat ±25% dari satuan</span>
+<ul><li>Semua staf di BASIC</li><li>Staf Keuangan lengkap + hitung HPP</li><li>Staf HRD (sampai 30 orang)</li><li>Staf Marketing Live</li><li>Perencana Usaha ringkas</li></ul><a class="btn btn-p" style="width:100%" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20paket%20PRO.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya paket PRO</a></article>
+<article class="reveal"><h3>PRO MAX</h3><div class="nm">Banyak Merek, Satu Kendali</div><div class="pr">Rp14,5 jt <span>/ bulan</span></div><p class="aw">Biaya awal Rp30 jt, bisa dicicil 3×</p><span class="hemat">Untuk 2 merek &amp; tim besar</span>
+<ul><li>Semua staf di PRO</li><li>2 merek &amp; 2 nomor WhatsApp</li><li>Tim sampai 100 orang</li><li>Perencana Usaha lengkap</li><li>Didahulukan saat ada kendala</li></ul><a class="btn btn-o" style="width:100%" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20tertarik%20paket%20PRO%20MAX.%20Boleh%20konsultasi%20gratis%3F" target="_blank" rel="noopener">Tanya paket PRO MAX</a></article>
+</div>
+<p class="stnote">Bayar tahunan: gratis 2 bulan + biaya awal diskon 50%. <a href="../#paket" style="color:var(--v);font-weight:700">Lihat perbandingan lengkap →</a></p>
+</div></section>
+
+<section id="cara"><div class="wrap center">
+<span class="eb">Cara kerja</span><h2>Tiga langkah, <em>tanpa ribet.</em></h2>
+<div class="steps" style="text-align:left">
+<div class="reveal"><b>1</b><h3>Ngobrol 60 menit, gratis</h3><p>Ceritakan cara kerja usaha Anda. Kami tunjukkan pekerjaan mana yang bisa diambil alih staf AI, dan mana yang sebaiknya tetap dipegang orang Anda.</p></div>
+<div class="reveal"><b>2</b><h3>Kami pasang &amp; latih</h3><p>Kami siapkan WhatsApp Business dan Google atas nama usaha Anda, lalu melatih staf AI dengan data dan cara kerja Anda. Paling lambat 30 hari.</p></div>
+<div class="reveal"><b>3</b><h3>Anda tinggal bilang SETUJU</h3><p>Staf AI menyiapkan, mengingatkan, dan melapor. Yang penting, seperti penawaran besar atau posting, selalu menunggu persetujuan Anda.</p></div>
+</div></div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="center"><span class="eb">Bukti, bukan janji</span><h2 style="margin:0 auto">Sudah dipakai <em>setiap hari.</em></h2></div>
+<div class="proof">
+<div class="ru reveal"><span class="eb" style="background:rgba(255,255,255,.1);color:#c4b5fd">Rejeki Utama AC · Solo</span><h3>Kantor virtual yang sudah berjalan setiap hari</h3><p>Usaha servis AC ini memakai staf AI Nexora untuk pekerjaan harian:</p>
+<ul><li>Laporan keuangan masuk setiap pagi</li><li>Penagihan pelanggan tanpa rasa sungkan</li><li>Jadwal teknisi tersusun sendiri</li><li>Absensi dan bonus karyawan terekap</li><li>Poster Instagram dibuat dan diposting setelah owner membalas SETUJU</li></ul></div>
+<div class="works">
+<a class="reveal" href="https://nexora-demo-ru.netlify.app" target="_blank" rel="noopener"><span>📊</span><div><b>ERP + asisten AI</b><small>Tanya data usaha seperti ngobrol dengan staf keuangan · Coba demo ↗</small></div></a>
+<a class="reveal" href="https://harmonyoflife.vercel.app" target="_blank" rel="noopener"><span>📅</span><div><b>Booking &amp; reservasi online</b><small>Peserta memesan sendiri, kursi tidak pernah dobel · Buka ↗</small></div></a>
+<a class="reveal" href="https://rejekiutamaac-bc.vercel.app" target="_blank" rel="noopener"><span>🪪</span><div><b>Kartu nama Augmented Reality</b><small>Scan QR, pelanggan melihat isi AC dalam 3D · Buka ↗</small></div></a>
+<a class="reveal" href="../#karya"><span>➕</span><div><b>Lihat semua 9 karya</b><small>Kasir resto, checklist SOP, toko online, dan lainnya</small></div></a>
+</div></div></div></section>
+
+<section><div class="wrap founder">
+<blockquote class="reveal">"Nexora lahir dari rasa lelah: <em>ingin tetap hadir untuk bisnis, tanpa kehilangan waktu untuk keluarga.</em>"</blockquote>
+<div class="reveal"><p>Founder kami juga seorang pebisnis. Dulu ia merasa harus selalu ada di tempat kerja supaya karyawan bekerja dengan baik, dan ternyata hasilnya sama saja. Dari situ muncul pertanyaan: bagaimana bisnis tetap berjalan makin baik, sementara pemiliknya bisa bekerja dari coffee shop, warung makan, atau saat liburan bersama keluarga?</p><p>Jawabannya adalah keterhubungan. Kami membangun staf AI yang bekerja di WhatsApp Anda, dengan pendekatan manusia ke manusia: kami mendengar dulu, baru membangun.</p></div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap center">
+<span class="eb">Tanya jawab</span><h2>Yang sering <em>ditanyakan.</em></h2>
+<div class="faq" style="text-align:left">
+<details><summary>Saya gaptek, apakah bisa?</summary><p>Bisa. Anda tidak perlu belajar aplikasi baru. Semua lewat WhatsApp yang sudah Anda pakai setiap hari, dan kami yang memasang semuanya.</p></details>
+<details><summary>Apakah staf AI menggantikan karyawan saya?</summary><p>Tidak. Staf AI mengambil alih pekerjaan berulang seperti membalas chat, mencatat, mengingatkan, dan merekap, sehingga karyawan Anda bisa fokus melayani dan memproduksi.</p></details>
+<details><summary>Kalau AI salah menjawab pelanggan?</summary><p>Staf AI dilatih dengan data dan aturan usaha Anda. Pertanyaan yang rumit diteruskan ke tim Anda, dan keputusan penting seperti harga khusus atau penawaran besar selalu menunggu persetujuan Anda.</p></details>
+<details><summary>Data usaha saya aman?</summary><p>Data tersimpan di Google Drive atas nama usaha Anda. Kalau berhenti, Anda menerima seluruh data dalam bentuk Excel, lalu akses kami dihapus.</p></details>
+<details><summary>Biaya WhatsApp bagaimana?</summary><p>Nomor WhatsApp terdaftar atas nama usaha Anda dan biaya pesannya dibayar langsung ke Meta dengan tarif resmi. Kami tidak menambahkan biaya apa pun.</p></details>
+<details><summary>Berapa lama sampai bisa dipakai?</summary><p>Paling lambat 30 hari sejak mulai. Staf satuan seperti CS atau Konten biasanya lebih cepat.</p></details>
+<details><summary>Bisa berhenti atau ganti staf?</summary><p>Bisa menambah atau naik paket kapan saja. Kontrak minimal 6 bulan untuk staf satuan dan 12 bulan untuk paket tim; syaratnya kami jelaskan terbuka sebelum Anda tanda tangan.</p></details>
+</div></div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="final reveal">
+<h2>Siap punya staf yang <em style="color:#c4b5fd">tidak pernah lupa?</em></h2>
+<p>Ngobrol 60 menit dulu, gratis. Kalau ternyata belum cocok untuk usaha Anda, kami akan bilang terus terang.</p>
+<a class="btn btn-wa" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20mau%20konsultasi%20gratis%20soal%20staf%20AI." target="_blank" rel="noopener">Konsultasi Gratis via WhatsApp</a>
+</div></div></section>
+<footer>© 2026 Nexora · nexoraindonesia.my.id · Dirancang untuk bisnis Indonesia</footer>
+<a class="wafloat" href="https://wa.me/628131888116?text=Halo%20Nexora%2C%20saya%20mau%20konsultasi%20gratis%20soal%20staf%20AI." target="_blank" rel="noopener" aria-label="Chat WhatsApp Nexora">💬 Chat kami</a>
+<script>
+(function(){
+var W=['yang membalas chat.','yang menagih DP.','yang merekap upah.','yang memposting Instagram.','yang mengirim laporan pagi.'],i=0,r=document.getElementById('rot');
+var F=['Nara mengirim laporan pagi ke Anda.','Sari membalas 14 chat pelanggan semalam.','Dimas mengirim pesan susulan untuk 6 penawaran.','Rina mencatat DP masuk dan mengingatkan 2 tagihan.','Raka menyiapkan poster, menunggu SETUJU Anda.','Wulan merekap upah borongan minggu ini.','Joko memindahkan order #112 ke bagian jahit.','Arif menyiapkan ide program bulan depan.'],j=0,f=document.getElementById('feed');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){setInterval(function(){i=(i+1)%W.length;r.innerHTML='<span>'+W[i]+'</span>'},2600);
+setInterval(function(){j=(j+1)%F.length;f.innerHTML='<span>'+F[j]+'</span>'},3200);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body></html>
