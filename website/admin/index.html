@@ -120,6 +120,7 @@
                     <label class="f"><span>Kalimat pendukung</span><input id="subline" placeholder="Amankan tanggal pernikahanmu"></label>
                 </div>
                 <label class="f"><span>Foto latar</span><input type="file" id="promoBg" accept="image/*"></label>
+                <p><button class="btn ghost" id="aiBg">Buat Latar dengan AI (Nano Banana)</button> <span class="muted" style="font-size:.8rem">tanpa teks &amp; tanpa wajah, sesuai topik</span></p>
                 <canvas id="preview" width="1080" height="1350"></canvas>
                 <label class="f"><span>Caption</span><textarea id="promoCaption" placeholder="Tekan &ldquo;Tulis Teks dengan AI&rdquo; atau tulis sendiri"></textarea></label>
                 <button class="btn" id="promoAdd">Masukkan ke Antrean</button>
@@ -168,8 +169,10 @@
             const st = await api('/status');
             $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false;
             const box = $('#statusBox'); const msgs = [];
-            if (!st.env.ANTHROPIC_API_KEY) msgs.push(['warn', 'Caption AI belum aktif: isi <b>ANTHROPIC_API_KEY</b> di Netlify &rarr; Environment variables.']);
-            if (!st.env.IG_ACCESS_TOKEN) msgs.push(['warn', 'Instagram belum terhubung: isi <b>IG_ACCESS_TOKEN</b> di Netlify &rarr; Environment variables. Post tetap bisa disiapkan dan dijadwalkan.']);
+            if (!st.env.DEEPSEEK_API_KEY && !st.env.GEMINI_API_KEY) msgs.push(['warn', 'Caption AI belum aktif: isi <b>DEEPSEEK_API_KEY</b> dan/atau <b>GEMINI_API_KEY</b> di GitHub &rarr; Settings &rarr; Secrets, lalu deploy ulang.']);
+            else if (!st.env.GEMINI_API_KEY) msgs.push(['warn', 'AI belum bisa melihat foto & membuat latar promo: isi <b>GEMINI_API_KEY</b>. Caption tetap ditulis DeepSeek dari keterangan foto.']);
+            else if (!st.env.DEEPSEEK_API_KEY) msgs.push(['warn', 'DEEPSEEK_API_KEY belum diisi: caption sementara ditulis Gemini.']);
+            if (!st.env.IG_ACCESS_TOKEN) msgs.push(['warn', 'Instagram belum terhubung: isi <b>IG_ACCESS_TOKEN</b> di GitHub &rarr; Settings &rarr; Secrets, lalu deploy ulang. Post tetap bisa disiapkan dan dijadwalkan.']);
             else if (st.igError) msgs.push(['err', 'Instagram error: ' + esc(st.igError)]);
             else if (st.ig) msgs.push(['ok', 'Terhubung ke Instagram <b>@' + esc(st.ig.username) + '</b>.']);
             box.innerHTML = msgs.map(([c, m]) => `<p class="note ${c}">${m}</p>`).join('');
@@ -282,6 +285,16 @@
         }
         ['#headline', '#subline'].forEach(s => $(s).addEventListener('input', renderPromo));
         $('#promoBg').onchange = async e => { if (e.target.files[0]) { promoBgImg = await loadImg(e.target.files[0]); renderPromo(); } };
+        $('#aiBg').onclick = async () => {
+            const topic = $('#topic').value.trim(); if (!topic) return toast('Isi topik promo dulu');
+            const b = $('#aiBg'); b.disabled = true; b.textContent = 'Nano Banana sedang menggambar…';
+            try {
+                const r = await api('/promo-image', { method: 'POST', body: JSON.stringify({ topic }) });
+                promoBgImg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Gambar AI tidak bisa dibuka')); i.src = r.image; });
+                renderPromo();
+            } catch (e) { toast(e.message); }
+            b.disabled = false; b.textContent = 'Buat Latar dengan AI (Nano Banana)';
+        };
         $('#aiPromo').onclick = async () => {
             const topic = $('#topic').value.trim(); if (!topic) return toast('Isi topik promo dulu');
             const b = $('#aiPromo'); b.disabled = true; b.textContent = 'AI sedang menulis…';

@@ -27,7 +27,7 @@ $body = in_array($method, ['POST', 'PATCH'], true) ? (json_decode((string) file_
 
 try {
     if ($route === 'status' && $method === 'GET') {
-        $env = ['ANTHROPIC_API_KEY' => secret('ANTHROPIC_API_KEY') !== '', 'IG_ACCESS_TOKEN' => ig_token() !== null];
+        $env = ['DEEPSEEK_API_KEY' => has_deepseek(), 'GEMINI_API_KEY' => has_gemini(), 'IG_ACCESS_TOKEN' => ig_token() !== null];
         $ig = null; $igError = null;
         if ($env['IG_ACCESS_TOKEN']) { try { $ig = ig_account(); } catch (Throwable $e) { $igError = $e->getMessage(); } }
         json_out(['env' => $env, 'ig' => $ig, 'igError' => $igError]);
@@ -65,6 +65,11 @@ try {
     if ($route === 'promo-text' && $method === 'POST') {
         if (empty($body['topic'])) json_out(['error' => 'Topik promo belum diisi'], 400);
         json_out(write_promo_text((string) $body['topic']));
+    }
+
+    if ($route === 'promo-image' && $method === 'POST') {
+        if (empty($body['topic'])) json_out(['error' => 'Topik promo belum diisi'], 400);
+        json_out(['image' => promo_image((string) $body['topic'])]);
     }
 
     if ($route === 'submissions' && $id === '' && $method === 'GET') json_out(['submissions' => list_submissions()]);
