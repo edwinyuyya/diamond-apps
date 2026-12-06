@@ -312,11 +312,15 @@
         const LUT = (() => { const a = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) { const x = v / 255, sc = x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); a[v] = 14 + (x * .55 + sc * .45) * 226; } return a; })();
         function gradeCanvas(ctx, W, H) {
             const d = ctx.getImageData(0, 0, W, H), p = d.data, c = v => v < 0 ? 0 : v > 255 ? 255 : v | 0;
+            const topEnd = W * 4 * 220, botStart = W * 4 * Math.round(H * .62); let top = 0, bot = 0;
             for (let i = 0; i < p.length; i += 4) {
                 const r = p[i], g = p[i + 1], b = p[i + 2], l = .299 * r + .587 * g + .114 * b;
                 p[i] = LUT[c((l + (r - l) * .82) * 1.04)]; p[i + 1] = LUT[c(l + (g - l) * .82)]; p[i + 2] = LUT[c((l + (b - l) * .82) * .92)];
+                if (i < topEnd) top += l; else if (i >= botStart) bot += l;
             }
             ctx.putImageData(d, 0, 0);
+            // Kecerahan rata-rata area logo (atas) & area judul (bawah), 0-255
+            return { top: top / (W * 220), bottom: bot / (W * (H - Math.round(H * .62))) };
         }
         function wrapText(ctx, text, maxW) {
             const words = String(text).split(/\s+/).filter(Boolean), lines = []; let cur = '';
@@ -343,15 +347,19 @@
             await loadFonts();
             const W = 1080, H = 1350, promo = o.mode === 'promo';
             ctx.save(); ctx.letterSpacing = '0px'; ctx.shadowColor = 'transparent';
-            if (o.img) { ctx.fillStyle = '#2A211E'; ctx.fillRect(0, 0, W, H); drawCover(ctx, o.img, W, H); gradeCanvas(ctx, W, H); }
+            let lum = { top: 90, bottom: 90 };
+            if (o.img) { ctx.fillStyle = '#2A211E'; ctx.fillRect(0, 0, W, H); drawCover(ctx, o.img, W, H); lum = gradeCanvas(ctx, W, H); }
             else { const bg = ctx.createRadialGradient(W * .5, H * .35, 60, W * .5, H * .5, H * .8); bg.addColorStop(0, '#6B5246'); bg.addColorStop(1, '#1F1816'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
             const g = ctx.createLinearGradient(0, 0, 0, H);
-            g.addColorStop(0, 'rgba(20,15,13,.5)'); g.addColorStop(.17, 'rgba(20,15,13,0)');
-            g.addColorStop(promo ? .4 : .58, 'rgba(20,15,13,0)'); g.addColorStop(1, `rgba(20,15,13,${o.mode === 'minimal' ? .4 : promo ? .84 : .74})`);
+            // Foto terang mendapat bayangan lebih pekat supaya logo & judul tetap terbaca
+            const adapt = (l, lo, hi) => Math.min(hi, Math.max(lo, lo + (l - 90) / 140 * (hi - lo)));
+            const topA = adapt(lum.top, .45, .78), botA = o.mode === 'minimal' ? adapt(lum.bottom, .4, .6) : adapt(lum.bottom, promo ? .84 : .72, .9);
+            g.addColorStop(0, `rgba(20,15,13,${topA})`); g.addColorStop(.1, `rgba(20,15,13,${topA * .55})`); g.addColorStop(.2, 'rgba(20,15,13,0)');
+            g.addColorStop(promo ? .4 : .55, 'rgba(20,15,13,0)'); g.addColorStop(1, `rgba(20,15,13,${botA})`);
             ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
             const v = ctx.createRadialGradient(W / 2, H * .45, H * .32, W / 2, H * .5, H * .85);
             v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-            drawLogo(ctx, W, 112);
+            ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 16; drawLogo(ctx, W, 112); ctx.shadowColor = 'transparent';
 
             const footY = H - 64;
             if (o.foot) {
@@ -372,7 +380,7 @@
             if (o.serif) ctx.fillText(o.serif, W / 2 + (o.script ? 28 : 0), serifBase);
             if (o.script) {
                 const sz = fitSize(ctx, o.script, s => `400 ${s}px ${SCRIPT}`, promo ? 190 : 132, W - 180);
-                ctx.fillText(o.script, W / 2 - 22, o.serif ? serifBase - serifSize * .66 : serifBase);
+                ctx.fillText(o.script, W / 2 - 22, o.serif ? serifBase - serifSize * .8 : serifBase);
             }
             ctx.font = `400 ${promo ? 40 : 34}px ${SERIF}`; ctx.shadowBlur = 10;
             subLines.forEach((l, i) => ctx.fillText(l, W / 2, subTop + i * subLH + subLH * .78));
