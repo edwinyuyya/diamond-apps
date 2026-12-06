@@ -369,9 +369,13 @@ function promo_image(string $topic): string
 function write_promo_text(string $topic): array
 {
     $text = ask_text("Buat materi postingan promo/info Instagram Diamond dengan topik: \"$topic\".
-Balas HANYA dalam format JSON tanpa teks lain: {\"headline\": \"...\", \"subline\": \"...\", \"caption\": \"...\"}
-- headline: maksimal 5 kata, untuk ditulis besar di gambar
+Desain gambarnya bergaya editorial majalah: satu kata tulisan sambung yang menumpuk di atas judul besar, kalimat pendukung, lalu baris detail.
+Balas HANYA dalam format JSON tanpa teks lain:
+{\"script\": \"...\", \"headline\": \"...\", \"subline\": \"...\", \"details\": [[\"Label\", \"Isi\"]], \"caption\": \"...\"}
+- script: 1 kata (maksimal 12 huruf) untuk tulisan sambung, boleh bahasa Inggris, contoh: Wedding, Exclusive, Graduation
+- headline: 1-2 kata pendek untuk judul besar, contoh: Promo, Open Slot, Sale
 - subline: maksimal 12 kata, penjelas singkat di gambar
+- details: 0-3 baris [label, isi] seperti tanggal, lokasi, atau kuota, HANYA dari informasi yang disebut di topik; jangan mengarang harga, diskon, atau tanggal
 - caption: caption Instagram lengkap sesuai aturan", 3000);
     if (!preg_match('/\{.*\}/s', $text, $m) || !is_array($j = json_decode($m[0], true))) {
         throw new RuntimeException('Format teks promo dari AI tidak terbaca');

@@ -8,7 +8,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
     <style>
         :root { --ivory:#FAF6F1; --porcelain:#F2EBE3; --nude:#E7D5CB; --champagne:#B89A7E; --mocha:#2F2522; --ink:#2F2522; --muted:#85766F; --line:rgba(47,37,34,.14); --ok:#5E7F62; --bad:#A3473B; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',Arial,sans-serif; }
         * { margin:0; padding:0; box-sizing:border-box; }
@@ -53,7 +53,7 @@
         .pill.failed { border-color:var(--bad); color:var(--bad); }
         .when { display:flex; gap:.4rem; align-items:center; flex-wrap:wrap; margin-top:.5rem; font-size:.75rem; color:var(--muted); }
         .when input { border:1px solid var(--line); padding:.35rem .5rem; font-size:.8rem; background:#fff; }
-        #preview { width:100%; max-width:380px; aspect-ratio:4/5; display:block; margin:1rem auto; border:1px solid var(--line); background:var(--porcelain); }
+        #preview, #photoPreview { width:100%; max-width:380px; aspect-ratio:4/5; display:block; margin:1rem auto; border:1px solid var(--line); background:var(--porcelain); }
         .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
         .empty { text-align:center; padding:2rem 1rem; color:var(--muted); font-size:.9rem; border:1px dashed var(--line); }
         .sub { background:#fff; border:1px solid var(--line); padding:1rem; margin:1rem 0; font-size:.88rem; }
@@ -105,8 +105,25 @@
             <!-- Upload -->
             <div data-p="upload">
                 <label class="f"><span>Foto (boleh lebih dari satu)</span><input type="file" id="photos" accept="image/*" multiple></label>
-                <label class="f"><span>Keterangan untuk AI (opsional)</span><input id="photoNote" placeholder="Contoh: Wedding bride by Ing2, adat Jawa, Hotel di Solo"></label>
-                <p class="muted">Foto otomatis dipotong rapi ke ukuran Instagram 4:5 (1080&times;1350).</p>
+                <div class="row2">
+                    <label class="f"><span>Gaya</span><select id="style">
+                        <option value="editorial">Editorial Diamond (warna + logo + judul)</option>
+                        <option value="minimal">Editorial minimal (warna + logo saja)</option>
+                        <option value="plain">Foto asli (tanpa edit)</option>
+                    </select></label>
+                    <label class="f"><span>Kategori</span><select id="cat"></select></label>
+                </div>
+                <div class="row2">
+                    <label class="f"><span>MUA</span><select id="mua"><option>Ing2</option><option>Ellyana</option><option>Monic</option><option>Davina</option><option>Risna</option><option>Clara</option></select></label>
+                    <label class="f"><span>Keterangan untuk AI (opsional)</span><input id="photoNote" placeholder="Contoh: adat Jawa, Hotel di Solo"></label>
+                </div>
+                <div class="row2" data-title>
+                    <label class="f"><span>Tulisan sambung</span><input id="tScript"></label>
+                    <label class="f"><span>Judul besar</span><input id="tSerif"></label>
+                </div>
+                <label class="f" data-title><span>Kalimat kecil</span><input id="tSub"></label>
+                <canvas id="photoPreview" width="1080" height="1350" hidden></canvas>
+                <p class="muted">Foto mentah otomatis dipotong 4:5 (1080&times;1350), diberi warna &amp; tata letak gaya Diamond. Judul berlaku untuk semua foto yang dipilih sekaligus, dan bisa diubah sebelum upload.</p>
                 <p style="margin-top:1rem"><button class="btn" id="uploadBtn">Buat Caption &amp; Masukkan Antrean</button></p>
                 <p class="muted" id="uploadMsg" style="margin-top:.8rem"></p>
             </div>
@@ -116,9 +133,12 @@
                 <label class="f"><span>Topik promo / info</span><input id="topic" placeholder="Contoh: Slot wedding Desember tinggal sedikit"></label>
                 <p><button class="btn ghost" id="aiPromo">Tulis Teks dengan AI</button></p>
                 <div class="row2">
-                    <label class="f"><span>Judul di gambar</span><input id="headline" placeholder="Slot Desember"></label>
-                    <label class="f"><span>Kalimat pendukung</span><input id="subline" placeholder="Amankan tanggal pernikahanmu"></label>
+                    <label class="f"><span>Tulisan sambung</span><input id="pScript" placeholder="Wedding"></label>
+                    <label class="f"><span>Judul besar</span><input id="headline" placeholder="Promo"></label>
                 </div>
+                <label class="f"><span>Kalimat pendukung</span><input id="subline" placeholder="Diskon spesial untuk tanggal Desember"></label>
+                <label class="f"><span>Baris detail (maks. 3, format: Label | Isi)</span><textarea id="details" rows="3" placeholder="Akad &amp; Resepsi | Desember 2026&#10;Kuota | 5 pengantin"></textarea></label>
+                <label class="f"><span>Catatan kecil di bawah</span><input id="foot" value="RESERVASI 0895 1261 4222 · MUASOLO.COM"></label>
                 <label class="f"><span>Foto latar</span><input type="file" id="promoBg" accept="image/*"></label>
                 <p><button class="btn ghost" id="aiBg">Buat Latar dengan AI (Nano Banana)</button> <span class="muted" style="font-size:.8rem">tanpa teks &amp; tanpa wajah, sesuai topik</span></p>
                 <canvas id="preview" width="1080" height="1350"></canvas>
@@ -233,57 +253,147 @@
             ctx.drawImage(img, (W - w) / 2, (H - h) / 2.6, w, h);
         }
         const toB64 = canvas => canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
-        async function photoToB64(file) {
-            const img = await loadImg(file); const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
-            drawCover(c.getContext('2d'), img, 1080, 1350); return toB64(c);
-        }
-
         // ---------- Upload foto ----------
+        const CATS = [
+            ['wedding', 'Wedding / Pengantin', 'Bridal', 'Makeup'], ['akad', 'Akad Nikah', 'Akad', 'Nikah'],
+            ['lamaran', 'Lamaran / Engagement', 'Engagement', 'Look'], ['prewedding', 'Prewedding', 'Prewedding', 'Session'],
+            ['wisuda', 'Wisuda', 'Graduation', 'Glam'], ['sweet17', 'Sweet Seventeen', 'Sweet', 'Seventeen'],
+            ['party', 'Party / Kondangan', 'Party', 'Glam'], ['maternity', 'Maternity', 'Maternity', 'Glow'],
+            ['photoshoot', 'Photoshoot', 'Photoshoot', 'Makeup'], ['mature', 'Mature Makeup', 'Timeless', 'Beauty'],
+            ['hairdo', 'Hairdo & Hijab Do', 'Hair &', 'Hijab Do'], ['kids', 'Kids Makeup', 'Little', 'Princess'],
+        ];
+        $('#cat').innerHTML = CATS.map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('');
+        const catOf = () => CATS.find(c => c[0] === $('#cat').value) || CATS[0];
+        function setTitleDefaults() {
+            const c = catOf(), mua = $('#mua').value;
+            $('#tScript').value = c[2]; $('#tSerif').value = c[3];
+            $('#tSub').value = `${c[0] === 'hairdo' || mua === 'Clara' ? 'Hairdo' : 'Makeup'} by ${mua} · Diamond Make Up Artist`;
+        }
+        setTitleDefaults();
+        async function stylePhoto(img, canvas) {
+            const ctx = canvas.getContext('2d'), style = $('#style').value;
+            if (style === 'plain') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1080, 1350); drawCover(ctx, img, 1080, 1350); return; }
+            await renderEditorial(ctx, { img, mode: style === 'minimal' ? 'minimal' : 'photo', script: $('#tScript').value.trim(), serif: $('#tSerif').value.trim(),
+                sub: $('#tSub').value.trim(), foot: 'MUASOLO.COM · 0895 1261 4222' });
+        }
+        let firstImg = null;
+        async function previewPhoto() {
+            document.querySelectorAll('[data-title]').forEach(el => el.hidden = $('#style').value !== 'editorial');
+            const pv = $('#photoPreview'); pv.hidden = !firstImg; if (firstImg) await stylePhoto(firstImg, pv);
+        }
+        $('#photos').onchange = async () => { const f = $('#photos').files[0]; firstImg = f ? await loadImg(f).catch(() => null) : null; previewPhoto(); };
+        ['#cat', '#mua'].forEach(s => $(s).addEventListener('change', () => { setTitleDefaults(); previewPhoto(); }));
+        $('#style').addEventListener('change', previewPhoto);
+        ['#tScript', '#tSerif', '#tSub'].forEach(s => $(s).addEventListener('input', previewPhoto));
+
         $('#uploadBtn').onclick = async () => {
             const files = [...$('#photos').files]; if (!files.length) return toast('Pilih foto dulu');
             const btn = $('#uploadBtn'); btn.disabled = true; let ok = 0;
+            const note = `${catOf()[1]} by ${$('#mua').value}. ${$('#photoNote').value}`.trim();
             for (const [i, f] of files.entries()) {
-                $('#uploadMsg').textContent = `Memproses foto ${i + 1} dari ${files.length} (AI sedang menulis caption)…`;
-                try { await api('/posts', { method: 'POST', body: JSON.stringify({ image: await photoToB64(f), kind: 'photo', note: $('#photoNote').value }) }); ok++; }
+                $('#uploadMsg').textContent = `Memproses foto ${i + 1} dari ${files.length} (mengedit gaya Diamond & AI menulis caption)…`;
+                try {
+                    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+                    await stylePhoto(await loadImg(f), c);
+                    await api('/posts', { method: 'POST', body: JSON.stringify({ image: toB64(c), kind: 'photo', note }) }); ok++;
+                }
                 catch (e) { toast(`${f.name}: ${e.message}`); }
             }
             btn.disabled = false; $('#uploadMsg').textContent = `${ok} foto masuk antrean. Cek tab Antrean untuk menyetujui caption.`;
-            $('#photos').value = ''; if (ok) { await loadQueue(); showTab('queue'); }
+            $('#photos').value = ''; firstImg = null; previewPhoto(); if (ok) { await loadQueue(); showTab('queue'); }
         };
+
+        // ---------- Template Editorial Diamond ----------
+        const SCRIPT = '"Pinyon Script"', SERIF = '"Cormorant Garamond"', SANS = 'Jost';
+        let fontsReady = null;
+        const loadFonts = () => fontsReady || (fontsReady = Promise.all([`400 120px ${SCRIPT}`, `500 120px ${SERIF}`, `400 40px ${SERIF}`, `italic 400 40px ${SERIF}`, `300 20px ${SANS}`]
+            .map(f => document.fonts.load(f))).catch(() => {}));
+        // Kurva warna: kontras lembut + hitam sedikit "matte"
+        const LUT = (() => { const a = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) { const x = v / 255, sc = x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); a[v] = 14 + (x * .55 + sc * .45) * 226; } return a; })();
+        function gradeCanvas(ctx, W, H) {
+            const d = ctx.getImageData(0, 0, W, H), p = d.data, c = v => v < 0 ? 0 : v > 255 ? 255 : v | 0;
+            for (let i = 0; i < p.length; i += 4) {
+                const r = p[i], g = p[i + 1], b = p[i + 2], l = .299 * r + .587 * g + .114 * b;
+                p[i] = LUT[c((l + (r - l) * .82) * 1.04)]; p[i + 1] = LUT[c(l + (g - l) * .82)]; p[i + 2] = LUT[c((l + (b - l) * .82) * .92)];
+            }
+            ctx.putImageData(d, 0, 0);
+        }
+        function wrapText(ctx, text, maxW) {
+            const words = String(text).split(/\s+/).filter(Boolean), lines = []; let cur = '';
+            for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+            if (cur) lines.push(cur); return lines;
+        }
+        function fitSize(ctx, text, font, size, maxW) {
+            for (; size > 24; size -= 4) { ctx.font = font(size); if (ctx.measureText(text).width <= maxW) break; }
+            ctx.font = font(size); return size;
+        }
+        function drawLogo(ctx, W, y) {
+            ctx.save(); ctx.fillStyle = ctx.strokeStyle = '#FAF6F1'; ctx.textAlign = 'left';
+            ctx.font = `500 38px ${SERIF}`; ctx.letterSpacing = '9px';
+            const word = 'DIAMOND', tw = ctx.measureText(word).width - 9, icon = 30, gap = 16, x = (W - (icon + gap + tw)) / 2, cx0 = x + icon / 2, cy0 = y - 13;
+            const rh = r => { ctx.beginPath(); ctx.moveTo(cx0, cy0 - r); ctx.lineTo(cx0 + r, cy0); ctx.lineTo(cx0, cy0 + r); ctx.lineTo(cx0 - r, cy0); ctx.closePath(); };
+            ctx.lineWidth = 2; rh(icon / 2); ctx.stroke(); rh(icon / 4.4); ctx.fill();
+            ctx.fillText(word, x + icon + gap, y);
+            ctx.font = `300 13px ${SANS}`; ctx.letterSpacing = '6px'; ctx.textAlign = 'center';
+            ctx.fillText('MAKE UP ARTIST · SOLO', W / 2 + 3, y + 28);
+            ctx.restore();
+        }
+        // o: { img, mode: 'promo' | 'photo' | 'minimal', script, serif, sub, details: [[label, isi]], foot }
+        async function renderEditorial(ctx, o) {
+            await loadFonts();
+            const W = 1080, H = 1350, promo = o.mode === 'promo';
+            ctx.save(); ctx.letterSpacing = '0px'; ctx.shadowColor = 'transparent';
+            if (o.img) { ctx.fillStyle = '#2A211E'; ctx.fillRect(0, 0, W, H); drawCover(ctx, o.img, W, H); gradeCanvas(ctx, W, H); }
+            else { const bg = ctx.createRadialGradient(W * .5, H * .35, 60, W * .5, H * .5, H * .8); bg.addColorStop(0, '#6B5246'); bg.addColorStop(1, '#1F1816'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+            const g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, 'rgba(20,15,13,.5)'); g.addColorStop(.17, 'rgba(20,15,13,0)');
+            g.addColorStop(promo ? .4 : .58, 'rgba(20,15,13,0)'); g.addColorStop(1, `rgba(20,15,13,${o.mode === 'minimal' ? .4 : promo ? .84 : .74})`);
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            const v = ctx.createRadialGradient(W / 2, H * .45, H * .32, W / 2, H * .5, H * .85);
+            v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+            drawLogo(ctx, W, 112);
+
+            const footY = H - 64;
+            if (o.foot) {
+                ctx.fillStyle = 'rgba(250,246,241,.82)'; ctx.font = `300 17px ${SANS}`; ctx.letterSpacing = '3px'; ctx.textAlign = 'center';
+                ctx.fillText(o.foot.toUpperCase(), W / 2 + 1.5, footY); ctx.letterSpacing = '0px';
+            }
+            if (o.mode === 'minimal') { ctx.restore(); return; }
+
+            ctx.fillStyle = '#FAF6F1'; ctx.textAlign = 'center';
+            const details = (o.details || []).filter(r => (r[0] || '').trim() || (r[1] || '').trim()).slice(0, 3);
+            const detailTop = footY - 62 - details.length * 58;
+            ctx.font = `400 ${promo ? 40 : 34}px ${SERIF}`;
+            const subLines = o.sub ? wrapText(ctx, o.sub, W - 260).slice(0, 2) : [], subLH = promo ? 50 : 44;
+            const subTop = detailTop - (details.length ? 36 : 0) - subLines.length * subLH;
+            ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18;
+            const serifSize = o.serif ? fitSize(ctx, o.serif, s => `500 ${s}px ${SERIF}`, promo ? 210 : 150, W - 200) : 0;
+            const serifBase = subTop - (subLines.length ? 34 : 6);
+            if (o.serif) ctx.fillText(o.serif, W / 2 + (o.script ? 28 : 0), serifBase);
+            if (o.script) {
+                const sz = fitSize(ctx, o.script, s => `400 ${s}px ${SCRIPT}`, promo ? 190 : 132, W - 180);
+                ctx.fillText(o.script, W / 2 - 22, o.serif ? serifBase - serifSize * .66 : serifBase);
+            }
+            ctx.font = `400 ${promo ? 40 : 34}px ${SERIF}`; ctx.shadowBlur = 10;
+            subLines.forEach((l, i) => ctx.fillText(l, W / 2, subTop + i * subLH + subLH * .78));
+            ctx.font = `italic 400 34px ${SERIF}`; ctx.strokeStyle = 'rgba(250,246,241,.7)'; ctx.lineWidth = 1.5;
+            details.forEach(([lab = '', val = ''], i) => {
+                const y = detailTop + 40 + i * 58; lab = lab.trim(); val = val.trim();
+                if (!val || !lab) { ctx.textAlign = 'center'; ctx.fillText(lab || val, W / 2, y); return; }
+                ctx.textAlign = 'left'; ctx.fillText(lab, 170, y); ctx.textAlign = 'right'; ctx.fillText(val, W - 170, y);
+                const x1 = 170 + ctx.measureText(lab).width + 28, x2 = W - 170 - ctx.measureText(val).width - 28;
+                if (x2 - x1 > 30) { ctx.shadowBlur = 0; ctx.beginPath(); ctx.moveTo(x1, y - 11); ctx.lineTo(x2, y - 11); ctx.stroke(); ctx.shadowBlur = 10; }
+            });
+            ctx.restore();
+        }
 
         // ---------- Promo ----------
         let promoBgImg = null;
         const cv = $('#preview'), cx = cv.getContext('2d');
-        function wrap(text, maxW) {
-            const words = String(text).split(/\s+/), lines = []; let cur = '';
-            for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
-            if (cur) lines.push(cur); return lines;
-        }
-        async function renderPromo() {
-            await document.fonts.load('400 120px "Cormorant Garamond"'); await document.fonts.load('400 40px Jost');
-            const W = 1080, H = 1350;
-            cx.fillStyle = '#2F2522'; cx.fillRect(0, 0, W, H);
-            if (promoBgImg) drawCover(cx, promoBgImg, W, H);
-            let g = cx.createLinearGradient(0, 0, 0, H);
-            g.addColorStop(0, 'rgba(31,24,22,.55)'); g.addColorStop(.25, 'rgba(31,24,22,0)'); g.addColorStop(.5, 'rgba(31,24,22,.1)'); g.addColorStop(1, 'rgba(31,24,22,.88)');
-            cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-            cx.strokeStyle = 'rgba(231,213,203,.55)'; cx.lineWidth = 2; cx.strokeRect(40, 40, W - 80, H - 80);
-            cx.textAlign = 'center'; cx.fillStyle = '#FAF6F1';
-            cx.font = '400 54px "Cormorant Garamond"'; cx.letterSpacing = '18px'; cx.fillText('DIAMOND', W / 2 + 9, 140);
-            cx.font = '400 20px Jost'; cx.letterSpacing = '9px'; cx.fillStyle = '#E7D5CB'; cx.fillText('MAKE UP ARTIST · SOLO', W / 2 + 4, 180);
-            cx.letterSpacing = '0px'; cx.textAlign = 'left';
-            const head = $('#headline').value || 'Judul promo', sub = $('#subline').value || '';
-            cx.font = '400 116px "Cormorant Garamond"'; const hl = wrap(head, W - 200);
-            cx.font = '300 40px Jost'; const sl = sub ? wrap(sub, W - 200) : [];
-            let y = H - 175 - sl.length * 54 - (hl.length - 1) * 110;
-            cx.fillStyle = '#FAF6F1'; cx.font = '400 116px "Cormorant Garamond"';
-            hl.forEach((l, i) => cx.fillText(l, 100, y + i * 110));
-            y += (hl.length - 1) * 110 + 70;
-            cx.fillStyle = '#E7D5CB'; cx.font = '300 40px Jost'; sl.forEach((l, i) => cx.fillText(l, 100, y + i * 54));
-            cx.fillStyle = 'rgba(250,246,241,.85)'; cx.font = '400 24px Jost'; cx.letterSpacing = '4px';
-            cx.fillText('RESERVASI  0895 1261 4222  ·  MUASOLO.COM', 100, H - 90); cx.letterSpacing = '0px';
-        }
-        ['#headline', '#subline'].forEach(s => $(s).addEventListener('input', renderPromo));
+        const parseDetails = t => String(t).split('\n').map(l => l.split('|')).filter(r => r.join('').trim()).map(r => [r[0] || '', r.slice(1).join('|')]);
+        const renderPromo = () => renderEditorial(cx, { img: promoBgImg, mode: 'promo', script: $('#pScript').value.trim(), serif: $('#headline').value.trim() || 'Judul',
+            sub: $('#subline').value.trim(), details: parseDetails($('#details').value), foot: $('#foot').value.trim() });
+        ['#pScript', '#headline', '#subline', '#details', '#foot'].forEach(s => $(s).addEventListener('input', renderPromo));
         $('#promoBg').onchange = async e => { if (e.target.files[0]) { promoBgImg = await loadImg(e.target.files[0]); renderPromo(); } };
         $('#aiBg').onclick = async () => {
             const topic = $('#topic').value.trim(); if (!topic) return toast('Isi topik promo dulu');
@@ -298,7 +408,9 @@
         $('#aiPromo').onclick = async () => {
             const topic = $('#topic').value.trim(); if (!topic) return toast('Isi topik promo dulu');
             const b = $('#aiPromo'); b.disabled = true; b.textContent = 'AI sedang menulis…';
-            try { const r = await api('/promo-text', { method: 'POST', body: JSON.stringify({ topic }) }); $('#headline').value = r.headline || ''; $('#subline').value = r.subline || ''; $('#promoCaption').value = r.caption || ''; renderPromo(); }
+            try { const r = await api('/promo-text', { method: 'POST', body: JSON.stringify({ topic }) }); $('#pScript').value = r.script || ''; $('#headline').value = r.headline || ''; $('#subline').value = r.subline || '';
+                $('#details').value = (Array.isArray(r.details) ? r.details : []).map(d => Array.isArray(d) ? d.join(' | ') : String(d)).join('\n');
+                $('#promoCaption').value = r.caption || ''; renderPromo(); }
             catch (e) { toast(e.message); }
             b.disabled = false; b.textContent = 'Tulis Teks dengan AI';
         };
@@ -308,7 +420,7 @@
             try {
                 await renderPromo();
                 await api('/posts', { method: 'POST', body: JSON.stringify({ image: toB64(cv), kind: 'promo', note: $('#topic').value, caption: $('#promoCaption').value }) });
-                toast('Promo masuk antrean'); ['#topic', '#headline', '#subline', '#promoCaption'].forEach(s => $(s).value = ''); promoBgImg = null; renderPromo(); await loadQueue(); showTab('queue');
+                toast('Promo masuk antrean'); ['#topic', '#pScript', '#headline', '#subline', '#details', '#promoCaption'].forEach(s => $(s).value = ''); promoBgImg = null; renderPromo(); await loadQueue(); showTab('queue');
             } catch (e) { toast(e.message); }
             b.disabled = false;
         };
