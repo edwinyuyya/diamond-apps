@@ -3,6 +3,16 @@
 // AI (DeepSeek, Gemini, Nano Banana), Instagram API, dan kiriman form reservasi/kelas.
 declare(strict_types=1);
 
+// Hosting tidak selalu mengaktifkan ekstensi mbstring: pengganti untuk mb_substr (UTF-8)
+if (!function_exists('mb_substr')) {
+    function mb_substr(string $s, int $start, ?int $length = null, ?string $encoding = null): string
+    {
+        $chars = preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY);
+        if ($chars === false) return $length === null ? (string) substr($s, $start) : (string) substr($s, $start, $length);
+        return implode('', array_slice($chars, $start, $length));
+    }
+}
+
 const SITE = 'https://muasolo.com';
 const SLOT_DAYS = [1, 3, 5];      // Senin, Rabu, Jumat
 const SLOT_HOUR_UTC = 12;         // 19.00 WIB
