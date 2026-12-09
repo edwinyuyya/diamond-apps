@@ -11,6 +11,7 @@ on:
     branches: [main, claude/serene-archimedes-ywas6w]
     paths: ["website/**", ".github/workflows/deploy-idwebhost.yml"]
   workflow_dispatch:
+  workflow_dispatch:
 
 concurrency:
   group: deploy-idwebhost
