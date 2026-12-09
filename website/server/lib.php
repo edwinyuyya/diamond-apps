@@ -538,11 +538,29 @@ function run_due_posts(): array
         }
         $out = ['ran_at' => gmdate('c'), 'token' => $token, 'published' => $results];
         write_json(DATA . '/cron-last.json', $out);
+        notify_published($results);
         return $out;
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);
     }
+}
+
+// Kabar lewat email (secret NOTIFY_EMAIL) setiap ada post terjadwal yang tayang / gagal
+function notify_published(array $results): void
+{
+    $to = secret('NOTIFY_EMAIL');
+    if ($to === '' || !$results) return;
+    $lines = [];
+    foreach ($results as $r) {
+        $p = get_post($r['id']) ?? [];
+        $lines[] = $r['status'] === 'published'
+            ? '✓ Tayang: ' . ($p['permalink'] ?? 'instagram.com/diamond.makeupartist') . "\n  " . mb_substr((string) ($p['caption'] ?? ''), 0, 120) . '…'
+            : '✗ Gagal: ' . ($r['error'] ?? '-') . "\n  Coba lagi dari admin, tab Antrean > Gagal.";
+    }
+    $ok = count(array_filter($results, fn($r) => $r['status'] === 'published'));
+    @mail($to, $ok === count($results) ? '[Diamond] Postingan Instagram sudah tayang' : '[Diamond] Ada postingan Instagram yang gagal',
+        implode("\n\n", $lines), "From: Diamond Studio <noreply@muasolo.com>\r\nContent-Type: text/plain; charset=utf-8");
 }
 
 // ---------- Kiriman form website ----------

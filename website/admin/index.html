@@ -124,7 +124,8 @@
                 <label class="f" data-title><span>Kalimat kecil</span><input id="tSub"></label>
                 <canvas id="photoPreview" width="1080" height="1350" hidden></canvas>
                 <p class="muted">Foto mentah otomatis dipotong 4:5 (1080&times;1350), diberi warna &amp; tata letak gaya Diamond. Judul berlaku untuk semua foto yang dipilih sekaligus, dan bisa diubah sebelum upload.</p>
-                <p style="margin-top:1rem"><button class="btn" id="uploadBtn">Buat Caption &amp; Masukkan Antrean</button></p>
+                <label class="f" style="display:flex;align-items:center;gap:.6rem;margin-top:.8rem;cursor:pointer"><input type="checkbox" id="autoSched" checked style="width:1.1rem;height:1.1rem;flex:none;accent-color:#3a2a26"><span style="margin:0;font-size:.85rem;letter-spacing:0;text-transform:none;color:inherit">Jadwalkan otomatis tanpa perlu disetujui (Senin, Rabu, Jumat 19.00 WIB, berurutan)</span></label>
+                <p style="margin-top:1rem"><button class="btn" id="uploadBtn">Edit, Tulis Caption &amp; Jadwalkan</button></p>
                 <p class="muted" id="uploadMsg" style="margin-top:.8rem"></p>
             </div>
 
@@ -286,20 +287,30 @@
         $('#style').addEventListener('change', previewPhoto);
         ['#tScript', '#tSerif', '#tSub'].forEach(s => $(s).addEventListener('input', previewPhoto));
 
+        $('#autoSched').onchange = () => { $('#uploadBtn').textContent = $('#autoSched').checked ? 'Edit, Tulis Caption & Jadwalkan' : 'Buat Caption & Masukkan Antrean'; };
         $('#uploadBtn').onclick = async () => {
             const files = [...$('#photos').files]; if (!files.length) return toast('Pilih foto dulu');
-            const btn = $('#uploadBtn'); btn.disabled = true; let ok = 0;
+            const btn = $('#uploadBtn'); btn.disabled = true; let ok = 0, last = null;
+            const auto = $('#autoSched').checked;
             const note = `${catOf()[1]} by ${$('#mua').value}. ${$('#photoNote').value}`.trim();
             for (const [i, f] of files.entries()) {
                 $('#uploadMsg').textContent = `Memproses foto ${i + 1} dari ${files.length} (mengedit gaya Diamond & AI menulis caption)…`;
                 try {
                     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
                     await stylePhoto(await loadImg(f), c);
-                    await api('/posts', { method: 'POST', body: JSON.stringify({ image: toB64(c), kind: 'photo', note }) }); ok++;
+                    const { post } = await api('/posts', { method: 'POST', body: JSON.stringify({ image: toB64(c), kind: 'photo', note }) });
+                    if (auto) {
+                        const r = await api('/posts/' + post.id, { method: 'PATCH', body: JSON.stringify({ action: 'approve' }) });
+                        if (r.post && r.post.scheduled_at) last = r.post.scheduled_at;
+                    }
+                    ok++;
                 }
                 catch (e) { toast(`${f.name}: ${e.message}`); }
             }
-            btn.disabled = false; $('#uploadMsg').textContent = `${ok} foto masuk antrean. Cek tab Antrean untuk menyetujui caption.`;
+            const when = last ? new Date(last).toLocaleString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }) : '';
+            btn.disabled = false; $('#uploadMsg').textContent = auto
+                ? `${ok} foto sudah terjadwal otomatis${when ? `, yang terakhir tayang ${when} WIB` : ''}. Masih bisa dibatalkan atau diedit di tab Antrean sebelum jam tayang.`
+                : `${ok} foto masuk antrean. Cek tab Antrean untuk menyetujui caption.`;
             $('#photos').value = ''; firstImg = null; previewPhoto(); if (ok) { await loadQueue(); showTab('queue'); }
         };
 
