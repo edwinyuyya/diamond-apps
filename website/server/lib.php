@@ -384,16 +384,51 @@ Balas HANYA dalam format JSON tanpa teks lain:
 }
 
 // ---------- Instagram ----------
+// Dua jenis token didukung:
+// - token "Instagram login" (diawali IG): graph.instagram.com, akun = /me, berlaku 60 hari & diperpanjang otomatis
+// - token bisnis Meta (diawali EAA, mis. system-user dari portofolio bisnis): graph.facebook.com dengan ID akun Instagram
+function ig_is_fb_token(): bool
+{
+    $t = ig_token();
+    return $t !== null && strncmp($t['token'], 'IG', 2) !== 0;
+}
+
 function ig_base(): string
 {
-    return secret('IG_API_BASE') ?: 'https://graph.instagram.com';
+    if (secret('IG_API_BASE') !== '') return secret('IG_API_BASE');
+    return ig_is_fb_token() ? 'https://graph.facebook.com' : 'https://graph.instagram.com';
+}
+
+/** ID akun Instagram untuk dipakai di path API ('me' untuk token Instagram login). */
+function ig_user_id(): string
+{
+    if (!ig_is_fb_token()) return 'me';
+    if (secret('IG_USER_ID') !== '') return secret('IG_USER_ID');
+    $t = ig_token();
+    $cache = (array) read_json(DATA . '/ig-user.json');
+    if (!empty($cache['id']) && ($cache['token'] ?? '') === hash('sha256', $t['token'])) return $cache['id'];
+    $id = null;
+    // 1) Akun Instagram yang diberi izin pada token ini (granular scopes)
+    $dbg = http_call('GET', ig_base() . '/debug_token', ['input_token' => $t['token'], 'access_token' => $t['token']]);
+    foreach ($dbg['data']['granular_scopes'] ?? [] as $g) {
+        if (strpos((string) ($g['scope'] ?? ''), 'instagram') === 0 && !empty($g['target_ids'][0])) { $id = (string) $g['target_ids'][0]; break; }
+    }
+    // 2) Akun Instagram yang terhubung ke Halaman Facebook
+    if (!$id) {
+        $pages = http_call('GET', ig_base() . '/me/accounts', ['fields' => 'instagram_business_account', 'access_token' => $t['token']]);
+        foreach ($pages['data'] ?? [] as $pg) if (!empty($pg['instagram_business_account']['id'])) { $id = (string) $pg['instagram_business_account']['id']; break; }
+    }
+    if (!$id) throw new RuntimeException('ID akun Instagram tidak ditemukan dari token ini. Isi secret IG_USER_ID dengan ID akun Instagram Diamond (angka 1784…).');
+    write_json(DATA . '/ig-user.json', ['id' => $id, 'token' => hash('sha256', $t['token'])]);
+    return $id;
 }
 
 function ig_token(): ?array
 {
-    $saved = read_json(DATA . '/token.json');
-    if (!empty($saved['token'])) return $saved;
     $env = secret('IG_ACCESS_TOKEN');
+    $saved = read_json(DATA . '/token.json');
+    // Token hasil perpanjangan hanya dipakai selama secret IG_ACCESS_TOKEN tidak diganti
+    if (!empty($saved['token']) && ($env === '' || ($saved['source'] ?? '') === hash('sha256', $env))) return $saved;
     return $env !== '' ? ['token' => $env, 'refreshed_at' => null] : null;
 }
 
@@ -425,7 +460,8 @@ function ig_call(string $path, array $params, string $method = 'POST'): array
 
 function ig_account(): array
 {
-    return ig_call('/me', ['fields' => 'user_id,username'], 'GET');
+    $id = ig_user_id();
+    return ig_call('/' . $id, ['fields' => $id === 'me' ? 'user_id,username' : 'id,username'], 'GET');
 }
 
 // Token Instagram berlaku 60 hari; diperpanjang otomatis setiap 20 hari (maksimal 1 percobaan per hari)
@@ -433,6 +469,7 @@ function refresh_token_if_due(): array
 {
     $t = ig_token();
     if (!$t) return ['refreshed' => false, 'reason' => 'IG_ACCESS_TOKEN belum diisi'];
+    if (ig_is_fb_token()) return ['refreshed' => false, 'reason' => 'Token bisnis Meta tidak perlu diperpanjang di sini'];
     $age = $t['refreshed_at'] ? time() - strtotime($t['refreshed_at']) : PHP_INT_MAX;
     if ($age < 20 * 86400) return ['refreshed' => false];
     $last = read_json(DATA . '/token-attempt.json');
@@ -440,21 +477,23 @@ function refresh_token_if_due(): array
     write_json(DATA . '/token-attempt.json', ['at' => gmdate('c')]);
     $data = http_call('GET', ig_base() . '/refresh_access_token', ['grant_type' => 'ig_refresh_token', 'access_token' => $t['token']]);
     if (empty($data['access_token'])) return ['refreshed' => false, 'reason' => $data['error']['message'] ?? 'Gagal memperpanjang token'];
-    write_json(DATA . '/token.json', ['token' => $data['access_token'], 'refreshed_at' => gmdate('c'), 'expires_in' => $data['expires_in'] ?? null]);
+    write_json(DATA . '/token.json', ['token' => $data['access_token'], 'refreshed_at' => gmdate('c'), 'expires_in' => $data['expires_in'] ?? null,
+        'source' => hash('sha256', secret('IG_ACCESS_TOKEN'))]);
     return ['refreshed' => true];
 }
 
 function publish_post(array $post): array
 {
     try {
-        $c = ig_call('/me/media', ['image_url' => $post['image_url'], 'caption' => $post['caption']]);
+        $uid = ig_user_id();
+        $c = ig_call("/$uid/media", ['image_url' => $post['image_url'], 'caption' => $post['caption']]);
         for ($i = 0; $i < 10; $i++) {
             $st = ig_call('/' . $c['id'], ['fields' => 'status_code'], 'GET');
             if (($st['status_code'] ?? '') === 'FINISHED') break;
             if (in_array($st['status_code'] ?? '', ['ERROR', 'EXPIRED'], true)) throw new RuntimeException("Instagram menolak gambar ({$st['status_code']})");
             usleep(1500000);
         }
-        $pub = ig_call('/me/media_publish', ['creation_id' => $c['id']]);
+        $pub = ig_call("/$uid/media_publish", ['creation_id' => $c['id']]);
         $permalink = null;
         try { $permalink = ig_call('/' . $pub['id'], ['fields' => 'permalink'], 'GET')['permalink'] ?? null; } catch (Throwable $e) {}
         $post = array_merge($post, ['status' => 'published', 'ig_media_id' => $pub['id'], 'permalink' => $permalink, 'published_at' => gmdate('c'), 'error' => null]);
