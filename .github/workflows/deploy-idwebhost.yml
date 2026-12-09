@@ -53,6 +53,9 @@ jobs:
           MEDIA_BASE: ${{ secrets.MEDIA_BASE }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
         run: |
+          if [ -n "$IG_USER_ID" ] && ! [[ "$IG_USER_ID" =~ ^[0-9]{10,25}$ ]]; then
+            echo "::warning::Secret IG_USER_ID harus berupa angka saja (contoh 1784…), tanpa spasi/huruf."
+          fi
           php -r '$k=["ADMIN_KEY","DEEPSEEK_API_KEY","GEMINI_API_KEY","DEEPSEEK_MODEL","GEMINI_MODEL","GEMINI_IMAGE_MODEL","IG_ACCESS_TOKEN","IG_USER_ID","MEDIA_BASE","NOTIFY_EMAIL"]; $o=[]; foreach($k as $x){$o[$x]=(string)getenv($x);} file_put_contents("website/dist-host/api/secrets.php", "<?php\nreturn ".var_export($o,true).";\n");'
 
       - name: Bungkus situs jadi satu zip + siapkan pembongkar
