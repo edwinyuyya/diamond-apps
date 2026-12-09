@@ -127,4 +127,13 @@ jobs:
           check /api/crm/meta 401
           check /api/secrets.php 403
           check /data/.htaccess 403
+          # Alamat cadangan (sertifikat sah) untuk admin & gambar Instagram; TLS diverifikasi
+          B=muasolo.com.rejekiutamaac.com
+          for p in /api/tick.php /admin/ /m/; do
+            code=$(curl -sS -o body.txt -w "%{http_code}" --resolve "$B:443:$IP" "https://$B$p" || echo gagal)
+            echo "https://$B$p -> $code: $(head -c 150 body.txt | tr -d '\n' | grep -v DOCTYPE)"
+          done
+          curl -sS -o /dev/null --resolve "muasolo.com:443:$IP" https://muasolo.com/ 2>/dev/null \
+            && echo "Sertifikat https://muasolo.com di hosting: SAH" \
+            || echo "::warning::Sertifikat https://muasolo.com di hosting belum sah: jalankan cPanel > SSL/TLS Status > Run AutoSSL"
           exit $FAIL
