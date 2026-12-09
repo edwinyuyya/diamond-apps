@@ -342,7 +342,13 @@
             for (; size > 24; size -= 4) { ctx.font = font(size); if (ctx.measureText(text).width <= maxW) break; }
             ctx.font = font(size); return size;
         }
-        function drawLogo(ctx, W, y) {
+        // Logo resmi Diamond (media/brand); versi putih untuk di atas foto, hitam untuk latar terang
+        const LOGO = {};
+        const loadLogo = (v = 'white') => LOGO[v] || (LOGO[v] = new Promise(res => {
+            const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = `/media/brand/diamond-logo-${v}.png`;
+        }));
+        function drawLogo(ctx, W, y, logo) {
+            if (logo) { const w = 440, h = w * logo.height / logo.width; ctx.drawImage(logo, (W - w) / 2, y - 62, w, h); return; }
             ctx.save(); ctx.fillStyle = ctx.strokeStyle = '#FAF6F1'; ctx.textAlign = 'left';
             ctx.font = `500 38px ${SERIF}`; ctx.letterSpacing = '9px';
             const word = 'DIAMOND', tw = ctx.measureText(word).width - 9, icon = 30, gap = 16, x = (W - (icon + gap + tw)) / 2, cx0 = x + icon / 2, cy0 = y - 13;
@@ -370,7 +376,8 @@
             ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
             const v = ctx.createRadialGradient(W / 2, H * .45, H * .32, W / 2, H * .5, H * .85);
             v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-            ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 16; drawLogo(ctx, W, 112); ctx.shadowColor = 'transparent';
+            const logo = await loadLogo('white');
+            ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 16; drawLogo(ctx, W, 112, logo); ctx.shadowColor = 'transparent';
 
             const footY = H - 64;
             if (o.foot) {
