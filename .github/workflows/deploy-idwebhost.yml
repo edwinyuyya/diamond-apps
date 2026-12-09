@@ -3,7 +3,7 @@
 # lalu dibongkar di server oleh unpack.php (token acak sekali pakai) lewat HTTPS.
 # Butuh GitHub Secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR,
 # ADMIN_KEY, DEEPSEEK_API_KEY, GEMINI_API_KEY, IG_ACCESS_TOKEN
-# (opsional: NOTIFY_EMAIL, FTP_PROTOCOL, DEEPSEEK_MODEL, GEMINI_MODEL, GEMINI_IMAGE_MODEL).
+# (opsional: IG_USER_ID, MEDIA_BASE, NOTIFY_EMAIL, FTP_PROTOCOL, DEEPSEEK_MODEL, GEMINI_MODEL, GEMINI_IMAGE_MODEL).
 name: Deploy ke IDwebhost
 
 on:
@@ -49,9 +49,11 @@ jobs:
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ secrets.GEMINI_IMAGE_MODEL }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MEDIA_BASE: ${{ secrets.MEDIA_BASE }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
         run: |
-          php -r '$k=["ADMIN_KEY","DEEPSEEK_API_KEY","GEMINI_API_KEY","DEEPSEEK_MODEL","GEMINI_MODEL","GEMINI_IMAGE_MODEL","IG_ACCESS_TOKEN","NOTIFY_EMAIL"]; $o=[]; foreach($k as $x){$o[$x]=(string)getenv($x);} file_put_contents("website/dist-host/api/secrets.php", "<?php\nreturn ".var_export($o,true).";\n");'
+          php -r '$k=["ADMIN_KEY","DEEPSEEK_API_KEY","GEMINI_API_KEY","DEEPSEEK_MODEL","GEMINI_MODEL","GEMINI_IMAGE_MODEL","IG_ACCESS_TOKEN","IG_USER_ID","MEDIA_BASE","NOTIFY_EMAIL"]; $o=[]; foreach($k as $x){$o[$x]=(string)getenv($x);} file_put_contents("website/dist-host/api/secrets.php", "<?php\nreturn ".var_export($o,true).";\n");'
 
       - name: Bungkus situs jadi satu zip + siapkan pembongkar
         if: env.FTP_SERVER != ''

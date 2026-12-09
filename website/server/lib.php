@@ -421,7 +421,12 @@ function ig_user_id(): string
         $pages = http_call('GET', ig_base() . '/me/accounts', ['fields' => 'instagram_business_account', 'access_token' => $t['token']]);
         foreach ($pages['data'] ?? [] as $pg) if (!empty($pg['instagram_business_account']['id'])) { $id = (string) $pg['instagram_business_account']['id']; break; }
     }
-    if (!$id) throw new RuntimeException('ID akun Instagram tidak ditemukan dari token ini. Isi secret IG_USER_ID dengan ID akun Instagram Diamond (angka 1784…).');
+    if (!$id) {
+        $scopes = implode(', ', array_map('strval', (array) ($dbg['data']['scopes'] ?? []))) ?: 'tidak terbaca';
+        $need = array_diff(['instagram_basic', 'instagram_content_publish'], (array) ($dbg['data']['scopes'] ?? []));
+        throw new RuntimeException('ID akun Instagram tidak ditemukan dari token ini. Isi secret IG_USER_ID dengan ID akun Instagram Diamond (angka 1784…). Izin token: ' . $scopes
+            . ($need ? '. Izin yang masih kurang: ' . implode(', ', $need) . ' (buat ulang token dengan izin ini).' : '.'));
+    }
     write_json(DATA . '/ig-user.json', ['id' => $id, 'token' => hash('sha256', $t['token'])]);
     return $id;
 }
