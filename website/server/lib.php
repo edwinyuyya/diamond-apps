@@ -14,6 +14,9 @@ if (!function_exists('mb_substr')) {
 }
 
 const SITE = 'https://muasolo.com';
+// Alamat cadangan hosting (subdomain bawaan cPanel, sertifikat HTTPS sah) dipakai
+// selama sertifikat muasolo.com di hosting belum terpasang
+const PUBLIC_HOSTS = ['muasolo.com', 'muasolo.com.rejekiutamaac.com'];
 const SLOT_DAYS = [1, 3, 5];      // Senin, Rabu, Jumat
 const SLOT_HOUR_UTC = 12;         // 19.00 WIB
 
@@ -482,10 +485,20 @@ function refresh_token_if_due(): array
     return ['refreshed' => true];
 }
 
+// Alamat publik tempat Instagram mengambil gambar: host yang sedang dipakai (kalau dikenal),
+// atau secret MEDIA_BASE, atau https://muasolo.com
+function public_base(): string
+{
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    if (in_array($host, PUBLIC_HOSTS, true)) return "https://$host";
+    return secret('MEDIA_BASE') !== '' ? rtrim(secret('MEDIA_BASE'), '/') : SITE;
+}
+
 function publish_post(array $post): array
 {
     try {
         $uid = ig_user_id();
+        if (is_file(MEDIA . "/{$post['id']}.jpg")) $post['image_url'] = public_base() . "/m/{$post['id']}.jpg";
         $c = ig_call("/$uid/media", ['image_url' => $post['image_url'], 'caption' => $post['caption']]);
         for ($i = 0; $i < 10; $i++) {
             $st = ig_call('/' . $c['id'], ['fields' => 'status_code'], 'GET');
@@ -501,6 +514,30 @@ function publish_post(array $post): array
         $post = array_merge($post, ['status' => 'failed', 'error' => $e->getMessage()]);
     }
     return save_post($post);
+}
+
+// Memposting semua post terjadwal yang sudah waktunya (dipakai cron.php & tick.php).
+// Dikunci dengan flock supaya dua pemicu bersamaan tidak memposting dobel.
+function run_due_posts(): array
+{
+    ensure_dir(DATA);
+    $lock = fopen(DATA . '/cron.lock', 'c');
+    if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) return ['ran_at' => gmdate('c'), 'busy' => true, 'published' => []];
+    try {
+        $token = refresh_token_if_due();
+        $results = [];
+        foreach (list_posts() as $post) {
+            if (($post['status'] ?? '') !== 'scheduled' || empty($post['scheduled_at']) || strtotime($post['scheduled_at']) > time()) continue;
+            $done = publish_post($post);
+            $results[] = ['id' => $done['id'], 'status' => $done['status'], 'error' => $done['error']];
+        }
+        $out = ['ran_at' => gmdate('c'), 'token' => $token, 'published' => $results];
+        write_json(DATA . '/cron-last.json', $out);
+        return $out;
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
 }
 
 // ---------- Kiriman form website ----------
