@@ -16,3 +16,9 @@ Config.setDefaultPremountInSeconds(2);
 Config.setBrowserExecutable(
   "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
 );
+
+// Maximum player compatibility (phones, WhatsApp, Instagram): standard-range
+// yuv420p instead of full-range yuvj420p, and always include an audio track.
+Config.setPixelFormat("yuv420p");
+Config.setColorSpace("bt709");
+Config.setEnforceAudioTrack(true);
