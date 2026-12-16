@@ -13,7 +13,7 @@ export function direksi3D(host, labelsHost, onStep) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2f0, 1.15));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd8d3, 1.15));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-10, 22, 12); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 13, bottom: -13, near: 1, far: 60 }); sun.shadow.bias = -0.0006;
   scene.add(sun);
@@ -28,16 +28,16 @@ export function direksi3D(host, labelsHost, onStep) {
   const lab = (html, cls, pos, follow) => { const el = document.createElement('div'); el.className = 'k3-lab ' + cls; el.innerHTML = html; labelsHost.appendChild(el); const L = { el, pos: pos.clone(), follow }; labels.push(L); return L; };
 
   // ---------- lantai & ruangan ----------
-  box(26, 0.3, 21.6, M(0xd9d2ee), 0.5, -0.2, 1.6, scene, false);
+  box(26, 0.3, 21.6, M(0xcfd8d3), 0.5, -0.2, 1.6, scene, false);
   const floor = (x0, z0, x1, z1, c, name) => {
     box(x1 - x0 - 0.02, 0.06, z1 - z0 - 0.02, M(c, { roughness: 0.9 }), (x0 + x1) / 2, 0, (z0 + z1) / 2, scene, false);
     if (name) lab(name, 'room', new THREE.Vector3(x0 + 0.3, 0.05, z0 + 0.45));
   };
-  const WADIR_C = [0xeaf3ff, 0xe9f8ef, 0xfff3e2, 0xffecf4, 0xe6f8f5];
+  const WADIR_C = [0xeaf3ff, 0xe9f8ef, 0xfff3e2, 0xffecf4, 0xfdf1e0];
   for (let i = 0; i < 5; i++) floor(-12 + i * 4.8, -8, -12 + (i + 1) * 4.8, -3, WADIR_C[i], null);
-  floor(-12, -3, 12, -0.6, 0xf6f4fb, 'Koridor');
-  floor(-12, -0.6, -7, 8, 0xf6f1ff, 'Ruang Asisten');
-  floor(-7, -0.6, -2, 8, 0xefe8ff, 'Direktur Operasional');
+  floor(-12, -3, 12, -0.6, 0xf1f4f2, 'Koridor');
+  floor(-12, -0.6, -7, 8, 0xeef7f3, 'Ruang Asisten');
+  floor(-7, -0.6, -2, 8, 0xe8f6f0, 'Direktur Operasional');
   floor(-2, -0.6, 12, 8, 0xfdf7ea, 'Ruang Rapat Direksi');
 
   const wallMat = M(0xffffff, { roughness: 0.6 }), capMat = M(0x2e2a4a);
@@ -74,10 +74,10 @@ export function direksi3D(host, labelsHost, onStep) {
   // ruang wadir: meja + kursi (orang duduk di utara meja, menghadap selatan)
   const WADIR = [
     ['Bima', 'Wadir Perencanaan Usaha', 0x2563eb, { hair: 0x1f2937 }],
-    ['Citra', 'Wadir Keuangan & Pembelian', 0x059669, { hijab: 0xa78bfa }],
+    ['Citra', 'Wadir Keuangan & Pembelian', 0x059669, { hijab: 0x2fd3a0 }],
     ['Dewi', 'Wadir SDM', 0xd97706, { hijab: 0xf9a8d4 }],
     ['Eko', 'Wadir Marketing', 0xdb2777, { hair: 0x111827 }],
-    ['Fajar', 'Wadir Customer Relation', 0x0d9488, { hair: 0x78350f }],
+    ['Fajar', 'Wadir Customer Relation', 0xb45309, { hair: 0x78350f }],
   ];
   const homeW = [];
   WADIR.forEach((w, i) => {
@@ -90,7 +90,7 @@ export function direksi3D(host, labelsHost, onStep) {
   // asisten & direktur
   desk(-9.5, 2.9); chair(-9.5, 2.05, Math.PI); plant(-11.4, 7.4); box(1.0, 1.2, 0.5, M(0xd6c3a5), -11.3, 0.6, 0.1);
   desk(-4.5, 3.4, 2.6, 1.1); chair(-4.5, 2.4, Math.PI); plant(-2.6, 0);
-  box(2.6, 0.45, 0.9, M(0x8b5cf6), -4.5, 0.25, 6.9); box(2.6, 0.6, 0.25, M(0x7c3aed), -4.5, 0.5, 7.3); // sofa
+  box(2.6, 0.45, 0.9, M(0x14a07a), -4.5, 0.25, 6.9); box(2.6, 0.6, 0.25, M(0x0a7d5f), -4.5, 0.5, 7.3); // sofa
   const homeAs = new THREE.Vector3(-9.5, 0, 2.05), homeDir = new THREE.Vector3(-4.5, 0, 2.4);
   // ruang rapat: meja panjang, kursi, layar agenda
   box(7.6, 0.1, 2.3, M(0x8b6b4a), 5.6, 0.78, 4.0); cyl(0.25, 0.4, 0.74, legMat, 3.0, 0.37, 4.0); cyl(0.25, 0.4, 0.74, legMat, 8.2, 0.37, 4.0);
@@ -101,7 +101,7 @@ export function direksi3D(host, labelsHost, onStep) {
   box(0.1, 1.8, 3.4, dark, -1.85, 1.5, 4.0);
   const agenda = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), B(0xffffff)); agenda.rotation.y = Math.PI / 2; agenda.position.set(-1.78, 1.5, 4.0); scene.add(agenda);
   const agendaBars = [];
-  for (let i = 0; i < 5; i++) { const b = box(0.02, 0.18, 1.6, B([0x2563eb, 0x059669, 0xd97706, 0xdb2777, 0x0d9488][i]), -1.76, 2.05 - i * 0.27, 3.6, scene, false); agendaBars.push(b); }
+  for (let i = 0; i < 5; i++) { const b = box(0.02, 0.18, 1.6, B([0x2563eb, 0x059669, 0xd97706, 0xdb2777, 0xb45309][i]), -1.76, 2.05 - i * 0.27, 3.6, scene, false); agendaBars.push(b); }
   plant(11.4, 0.0); plant(11.4, 7.4);
 
   // ponsel owner di luar gedung
@@ -134,9 +134,9 @@ export function direksi3D(host, labelsHost, onStep) {
     const path = [homeW[i].clone(), P(cx + 1.0, -6.55), P(x0 + 3.9, -5.2), P(x0 + 3.9, -1.8), P(0.6, -1.8), P(0.6, 1.2), P(s.p.x, s.p.z < 4 ? 1.6 : 6.6), s.p.clone()];
     actors.push({ p, path, homeF: Math.PI, seatF: s.f, tag: lab(`<b>${w[0]}</b>`, 'tag nm', P(0, 0)), delay: i * 0.18 });
   });
-  const dirP = person(0x7c3aed, { hair: 0x1f2937 });
+  const dirP = person(0x0a7d5f, { hair: 0x1f2937 });
   actors.push({ p: dirP, path: [homeDir.clone(), P(-3.2, 2.4), P(-3.2, 6.5), P(-1.0, 6.5), P(10.0, 6.5), seatDir.p.clone()], homeF: Math.PI, seatF: seatDir.f, tag: tagOf('Adi', 'Direktur Operasional', ' lead'), delay: 0.1 });
-  const asP = person(0x6d28d9, { hijab: 0xc4b5fd });
+  const asP = person(0x086a50, { hijab: 0x8fe3c7 });
   actors.push({ p: asP, path: [homeAs.clone(), P(-8.3, 2.05), P(-8.3, 6.5), P(-6.0, 6.5), P(-3.2, 6.5), P(-1.0, 6.5), P(1.2, 6.5), seatAs.p.clone()], homeF: Math.PI, seatF: seatAs.f, tag: tagOf('Nadia', 'Asisten'), delay: 0.25 });
   actors.forEach((a) => { let L = 0; a.seg = [0]; for (let k = 1; k < a.path.length; k++) { L += a.path[k].distanceTo(a.path[k - 1]); a.seg.push(L); } a.len = L; });
   const along = (a, u, out) => {
@@ -174,7 +174,7 @@ export function direksi3D(host, labelsHost, onStep) {
   let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.01 }).observe(host);
   const clock = new THREE.Clock(), v = new THREE.Vector3(), tmp = new THREE.Vector3();
   let lastStep = -1;
-  const scrCols = [new THREE.Color(0x60a5fa), new THREE.Color(0xa78bfa), new THREE.Color(0x5eead4)];
+  const scrCols = [new THREE.Color(0x60a5fa), new THREE.Color(0x2fd3a0), new THREE.Color(0xf2a33a)];
   function pose(a, seated, walking, t) {
     const p = a.p;
     p.body.position.y = seated ? -0.35 : 0;
