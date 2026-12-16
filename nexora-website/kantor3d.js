@@ -17,7 +17,7 @@ export function kantor3D(host, labelsHost) {
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
 
   // cahaya
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2f0, 1.15));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd8d3, 1.15));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(-10, 22, 12);
   sun.castShadow = true;
@@ -42,9 +42,9 @@ export function kantor3D(host, labelsHost) {
 
   // ---------- ruangan ----------
   const ROOMS = [
-    ['Ruang Direktur', 20, 20, 280, 230, 0xf1ecff], ['Ruang Meeting', 300, 20, 320, 230, 0xeaf3ff],
+    ['Ruang Direktur', 20, 20, 280, 230, 0xe8f6f0], ['Ruang Meeting', 300, 20, 320, 230, 0xeaf3ff],
     ['Divisi Keuangan', 620, 20, 280, 230, 0xe9f8ef], ['Divisi HRD', 900, 20, 280, 230, 0xfff3e2],
-    ['Customer Relation', 20, 250, 400, 230, 0xe6f8f5], ['Divisi Marketing', 420, 250, 380, 230, 0xffecf4],
+    ['Customer Relation', 20, 250, 400, 230, 0xfdf1e0], ['Divisi Marketing', 420, 250, 380, 230, 0xffecf4],
     ['Divisi Operasional', 800, 250, 380, 230, 0xeef1f7], ['Ruang Santai', 20, 480, 540, 260, 0xfff6df],
     ['Pantry', 560, 480, 220, 260, 0xf4ede3], ['Mushola', 780, 480, 400, 260, 0xe8f6ea],
   ];
@@ -55,7 +55,7 @@ export function kantor3D(host, labelsHost) {
     labels.push({ el, pos, ...opts }); return el;
   };
   // alas dasar
-  box(25, 0.3, 16.2, M(0xd9d2ee), 0, -0.2, 0, scene, false);
+  box(25, 0.3, 16.2, M(0xcfd8d3), 0, -0.2, 0, scene, false);
   ROOMS.forEach(([nm, x, y, w, h, c]) => {
     const f = box(w / 50 - 0.02, 0.06, h / 50 - 0.02, M(c, { roughness: 0.9 }), X(x + w / 2), 0, Z(y + h / 2), scene, false);
     f.castShadow = false;
@@ -109,7 +109,7 @@ export function kantor3D(host, labelsHost) {
     const armR = cyl(0.07, 0.07, 0.5, M(shirt), 0.3, (sit ? 0 : 0.8) + 0.45, -0.18, 10, body); armR.rotation.x = 1.2;
     const p = { g, body, head, armL, armR, t: Math.random() * 6, sit }; people.push(p); return p;
   }
-  const SH = { dir: 0x7c3aed, meet: 0x2563eb, keu: 0x059669, hrd: 0xd97706, cr: 0x0d9488, mkt: 0xdb2777, ops: 0x475569 };
+  const SH = { dir: 0x0a7d5f, meet: 0x2563eb, keu: 0x059669, hrd: 0xd97706, cr: 0xb45309, mkt: 0xdb2777, ops: 0x475569 };
   const bubbles = [];
   function staff(sx, sy, name, role, rid, msg, delay, opt = {}) {
     desk(sx, sy + 50, 110, 46, true);
@@ -122,12 +122,12 @@ export function kantor3D(host, labelsHost) {
 
   // Ruang Direktur
   desk(120, 52, 150, 52);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x7c3aed });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x0a7d5f });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.05, 10, 48), ringMat);
   ring.rotation.x = -Math.PI / 2; ring.position.set(X(195), 0.06, Z(130)); scene.add(ring);
-  person(X(195), Z(130), 0xede9fe, { hijab: null, hair: 0xede9fe, sit: true }).body.visible = false; // kursi kosong
+  person(X(195), Z(130), 0xdff5ec, { hijab: null, hair: 0xdff5ec, sit: true }).body.visible = false; // kursi kosong
   addLabel('<b>Kursi Anda</b><span>Direktur · cukup bilang SETUJU</span>', 'tag you', new THREE.Vector3(X(195), 0.05, Z(130) + 0.9));
-  const nara = staff(34, 112, 'Nara', 'Asisten Pribadi Owner', 'dir', 'Laporan pagi terkirim 06.30', 8, { hijab: 0x7c3aed });
+  const nara = staff(34, 112, 'Nara', 'Asisten Pribadi Owner', 'dir', 'Laporan pagi terkirim 06.30', 8, { hijab: 0x0a7d5f });
   const plantPot = M(0xb45309), leaf = M(0x4ade80);
   const plant = (sx, sy) => { cyl(0.2, 0.16, 0.35, plantPot, X(sx), 0.18, Z(sy)); sph(0.32, leaf, X(sx), 0.62, Z(sy)); sph(0.22, M(0x22c55e), X(sx) + 0.15, 0.85, Z(sy) - 0.05); };
   plant(270, 225); plant(45, 40); plant(1150, 460); plant(395, 460);
@@ -139,13 +139,13 @@ export function kantor3D(host, labelsHost) {
   box(0.08, 1.4, 2.2, monMat, X(600), 1.1, Z(130));
   const slide = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 1.25), new THREE.MeshBasicMaterial({ color: 0xffffff })); slide.rotation.y = -Math.PI / 2; slide.position.set(X(600) - 0.05, 1.1, Z(130)); scene.add(slide);
   const bars = [];
-  for (let i = 0; i < 5; i++) { const b = box(0.02, 0.3, 0.25, new THREE.MeshBasicMaterial({ color: i === 4 ? 0x0d9488 : 0x7c3aed }), X(600) - 0.07, 0.65, Z(130) - 0.75 + i * 0.37, scene, false); b.userData.h = 0.25 + i * 0.12; bars.push(b); }
+  for (let i = 0; i < 5; i++) { const b = box(0.02, 0.3, 0.25, new THREE.MeshBasicMaterial({ color: i === 4 ? 0xb45309 : 0x0a7d5f }), X(600) - 0.07, 0.65, Z(130) - 0.75 + i * 0.37, scene, false); b.userData.h = 0.25 + i * 0.12; bars.push(b); }
   const arif = person(X(560), Z(185), SH.meet, { sit: false, hair: 0x1f2937, face: -Math.PI / 2 });
   addLabel('<b>Arif</b><span>Perencana Usaha</span>', 'tag', new THREE.Vector3(X(560), 0.05, Z(185) + 0.7));
   bubbles.push({ el: addLabel('Ide bulan ini: paket seragam sekolah', 'bub', new THREE.Vector3(X(560), 2.6, Z(185))), delay: 7 });
 
   // Keuangan, HRD
-  staff(640, 82, 'Rina', 'Staf Keuangan', 'keu', 'DP Rp4,5 jt masuk ✓', 1, { hijab: 0xa78bfa });
+  staff(640, 82, 'Rina', 'Staf Keuangan', 'keu', 'DP Rp4,5 jt masuk ✓', 1, { hijab: 0x2fd3a0 });
   staff(770, 82, 'Bayu', 'Pembelian Bahan', 'keu', '3 pemasok kain dibandingkan', 4, { hair: 0x111827 });
   staff(920, 82, 'Wulan', 'Staf HRD', 'hrd', 'Upah borongan minggu ini siap', 7.5, { hijab: 0xf9a8d4 });
   box(1.9, 2.3, 0.06, M(0xffffff), X(1108), 1.3, Z(28));
@@ -153,11 +153,11 @@ export function kantor3D(host, labelsHost) {
   for (let i = 0; i < 6; i++) { const b = box(1.0, 0.14, 0.03, new THREE.MeshBasicMaterial({ color: 0xfcd34d }), X(1095), 2.15 - i * 0.3, Z(28) + 0.05, scene, false); hrdBars.push(b); sph(0.07, new THREE.MeshBasicMaterial({ color: 0x22c55e }), X(1150), 2.15 - i * 0.3, Z(28) + 0.06); }
 
   // Customer Relation, Marketing, Operasional
-  staff(40, 318, 'Sari', 'CS & Penjualan', 'cr', 'Halo Kak, 200 pcs bisa ✓', 0, { hijab: 0x5eead4 });
+  staff(40, 318, 'Sari', 'CS & Penjualan', 'cr', 'Halo Kak, 200 pcs bisa ✓', 0, { hijab: 0xf2a33a });
   staff(170, 318, 'Dimas', 'Pesan Susulan', 'cr', 'Pesan susulan H+3 terkirim', 3, { hair: 0x1f2937 });
   staff(300, 318, 'Putri', 'CS Malam', 'cr', 'Chat jam 23.47 dibalas', 6, { hair: 0x78350f });
   staff(440, 318, 'Raka', 'Konten & Desain', 'mkt', 'Poster jadi, tunggu SETUJU', 1.8, { hair: 0x111827 });
-  staff(570, 318, 'Laras', 'Laporan Host Live', 'mkt', 'Omzet live tertinggi: Host B', 5, { hijab: 0xc4b5fd });
+  staff(570, 318, 'Laras', 'Laporan Host Live', 'mkt', 'Omzet live tertinggi: Host B', 5, { hijab: 0x8fe3c7 });
   const rl = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.07, 12, 40), new THREE.MeshBasicMaterial({ color: 0xf472b6 }));
   rl.position.set(X(745), 1.7, Z(320)); scene.add(rl); cyl(0.03, 0.03, 1.3, monMat, X(745), 0.65, Z(320), 8);
   staff(820, 318, 'Joko', 'Jadwal Produksi', 'ops', 'Order #112 masuk jahit', 2.2, { hair: 0x1f2937 });
@@ -165,7 +165,7 @@ export function kantor3D(host, labelsHost) {
   const cols = ['Potong', 'Jahit', 'Sablon', 'Kirim'];
   cols.forEach((c, i) => addLabel(c, 'mini', new THREE.Vector3(X(975 + i * 50), 2.05, Z(258) + 0.1)));
   const kanban = [];
-  for (let k = 0; k < 3; k++) { const c = box(0.7, 0.34, 0.03, new THREE.MeshBasicMaterial({ color: 0xc4b5fd }), X(975), 1.65 - k * 0.45, Z(258) + 0.05, scene, false); c.userData.o = k * 2.3; kanban.push(c); }
+  for (let k = 0; k < 3; k++) { const c = box(0.7, 0.34, 0.03, new THREE.MeshBasicMaterial({ color: 0x8fe3c7 }), X(975), 1.65 - k * 0.45, Z(258) + 0.05, scene, false); c.userData.o = k * 2.3; kanban.push(c); }
 
   // Ruang Santai: billiard, TV + PS5, sofa
   const bx = X(160), bz = Z(595);
@@ -179,8 +179,8 @@ export function kantor3D(host, labelsHost) {
   const tv = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.45), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); tv.position.set(X(425), 1.95, Z(500) + 0.05); scene.add(tv);
   box(0.22, 0.5, 0.4, M(0xf8fafc), X(480), 0.75, Z(505)); box(0.06, 0.52, 0.4, monMat, X(480), 0.75, Z(505));
   addLabel('PS5', 'mini', new THREE.Vector3(X(480), 1.15, Z(505)));
-  const sofa = M(0xa78bfa);
-  box(3.8, 0.5, 1.1, sofa, X(425), 0.3, Z(650)); box(3.8, 0.8, 0.3, M(0x8b5cf6), X(425), 0.6, Z(650) + 0.55); box(0.35, 0.7, 1.1, M(0x8b5cf6), X(425) - 1.9, 0.45, Z(650)); box(0.35, 0.7, 1.1, M(0x8b5cf6), X(425) + 1.9, 0.45, Z(650));
+  const sofa = M(0x2fd3a0);
+  box(3.8, 0.5, 1.1, sofa, X(425), 0.3, Z(650)); box(3.8, 0.8, 0.3, M(0x14a07a), X(425), 0.6, Z(650) + 0.55); box(0.35, 0.7, 1.1, M(0x14a07a), X(425) - 1.9, 0.45, Z(650)); box(0.35, 0.7, 1.1, M(0x14a07a), X(425) + 1.9, 0.45, Z(650));
   const pad = box(0.45, 0.08, 0.22, M(0xe2e8f0), X(425), 0.62, Z(640));
   addLabel('Untuk tim manusia Anda. Staf AI tidak pernah istirahat 😉', 'note', new THREE.Vector3(X(330), 0.05, Z(705)));
 
@@ -237,7 +237,7 @@ export function kantor3D(host, labelsHost) {
   const v = new THREE.Vector3(), clock = new THREE.Clock();
   let visible = true;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.01 }).observe(host);
-  const scrCols = [new THREE.Color(0x60a5fa), new THREE.Color(0xa78bfa), new THREE.Color(0x5eead4)];
+  const scrCols = [new THREE.Color(0x60a5fa), new THREE.Color(0x2fd3a0), new THREE.Color(0xf2a33a)];
   const tvCols = [0x38bdf8, 0xf472b6, 0xa3e635, 0xfbbf24];
   function frame() {
     requestAnimationFrame(frame);
