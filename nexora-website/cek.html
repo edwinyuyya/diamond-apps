@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cek Kesehatan Proses Kerja Usaha Anda · Nexora</title>
+<meta name="description" content="Jawab 8 pertanyaan ringan (±60 detik) dan lihat bagian mana dari usaha Anda yang paling banyak menyita waktu, plus staf AI yang paling cocok membantu.">
+<link rel="canonical" href="https://nexoraindonesia.my.id/cek.html">
+<meta property="og:title" content="Cek Kesehatan Proses Kerja Usaha Anda (60 detik)">
+<meta property="og:description" content="8 pertanyaan ringan. Lihat di mana waktu dan uang usaha Anda bocor.">
+<meta property="og:image" content="https://nexoraindonesia.my.id/nexora_logo.png">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="icon" href="nexora_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f5;--ink:#0b0f0e;--dim:#56615c;--line:#d9ded9;--v:#0a7d5f;--v2:#2fd3a0;--vl:#e8f6f0;--t:#b45309;--tl:#fdf1e0;--wa:#25d366;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 18px 10px;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px}
+header .back{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+header .back[disabled]{opacity:0;pointer-events:none}
+header .mid{text-align:center}
+header .mid img{height:22px;display:inline-block}
+header .mid b{display:block;font-size:13.5px;font-weight:700;color:var(--dim);margin-top:2px}
+.bar{display:flex;gap:5px;margin-top:8px;justify-content:center}
+.bar i{display:block;height:4px;flex:1;max-width:56px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.bar i.on::after{content:"";position:absolute;inset:0;background:var(--v);transform-origin:left;animation:fill .35s ease forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+main{flex:1;padding:14px 18px 120px;display:flex;flex-direction:column}
+.screen{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(25px,6.4vw,32px);line-height:1.18;letter-spacing:-.03em;font-weight:800;text-align:center;margin:10px 0 8px}
+.hint{text-align:center;color:var(--dim);font-size:14.5px;margin-bottom:18px}
+.opts{display:grid;gap:12px;margin-top:8px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px;font-size:16.5px;font-weight:600;transition:background .2s,border-color .2s,transform .15s}
+.opt:active{transform:scale(.985)}
+.opt .em{font-size:24px;width:30px;text-align:center;flex:none}
+.opt span.t{flex:1}
+.opt small{display:block;font-size:13px;font-weight:500;color:var(--dim);margin-top:2px}
+.opt .ck{width:26px;height:26px;border-radius:50%;border:2px solid #b9c2bd;flex:none;display:grid;place-items:center;color:#fff;font-size:14px;transition:background .2s,border-color .2s}
+.opt.multi .ck{border-radius:8px}
+.opt.sel{background:var(--vl);border-color:var(--v)}
+.opt.sel .ck{background:var(--v);border-color:var(--v)}
+.opt.sel .ck::after{content:"✓";font-weight:800}
+.insight{text-align:left}
+.insight h1{text-align:left}
+.insight p{font-size:16.5px;color:#26302c;margin-top:12px}
+.insight p b{color:var(--ink)}
+.card{background:#0b0f0e;color:#fff;border-radius:22px;padding:22px;margin-top:20px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(47,211,160,.35),transparent 70%)}
+.card .big{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--v2)}
+.card .lbl{font-size:13px;color:#b9c7c1;margin-top:6px}
+.card .row{display:flex;gap:12px;margin-top:16px}
+.card .row div{flex:1;background:rgba(255,255,255,.07);border-radius:14px;padding:12px}
+.card .row b{display:block;font-size:19px}
+.card .row span{font-size:12px;color:#b9c7c1}
+.note{font-size:12.5px;color:var(--dim);margin-top:14px}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+.foot .in{max-width:560px;margin:0 auto}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:17px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;transition:opacity .2s,transform .15s}
+.cta:active{transform:scale(.985)}
+.cta[disabled]{opacity:.35;pointer-events:none}
+.cta.wa{background:var(--wa);text-transform:none;letter-spacing:0}
+.field{display:grid;gap:6px;margin-top:14px}
+.field label{font-size:14px;font-weight:700}
+.field input{font:inherit;font-size:16.5px;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;outline:none}
+.field input:focus{border-color:var(--v)}
+/* hasil */
+.gauge{display:grid;place-items:center;margin:8px auto 4px;position:relative;width:200px;height:200px}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .val{position:absolute;text-align:center}
+.gauge .val b{font-size:46px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1}
+.gauge .val span{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.leaks{display:grid;gap:10px;margin-top:14px}
+.leak{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.leak .em{font-size:22px}
+.leak b{display:block;font-size:15.5px}.leak span{font-size:14px;color:var(--dim)}
+.recs{display:grid;gap:10px;margin-top:12px}
+.rec{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.rec.hot{border-color:var(--v);background:var(--vl)}
+.rec .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rec b{font-size:16px}.rec .pr{font-weight:800;white-space:nowrap}
+.rec p{font-size:13.5px;color:var(--dim);margin-top:4px}
+.rec .vs{font-size:12.5px;color:var(--t);font-weight:700;margin-top:6px}
+h2{font-size:20px;letter-spacing:-.02em;margin-top:26px}
+.sec2{margin-top:10px;display:flex;justify-content:center}
+.sec2 a{font-weight:700;color:var(--v);font-size:14.5px}
+.intro-img{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.intro-img div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;font-size:13px;font-weight:700}
+.intro-img div span{display:block;font-size:26px;margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<header>
+  <button class="back" id="back" aria-label="Kembali" disabled>←</button>
+  <div class="mid"><a href="/"><img src="nexora_logo_navbar.png" alt="Nexora"></a><b id="ttl">Cek Proses Kerja</b><div class="bar" id="bar"></div></div>
+  <span></span>
+</header>
+<main id="main" aria-live="polite"></main>
+</div>
+<div class="foot"><div class="in"><button class="cta" id="next">Mulai</button></div></div>
+
+<script>
+(function(){
+var WA='628131888116';
+// ---- data pertanyaan ----
+var Q={
+ usaha:{q:'Usaha Anda bergerak di bidang apa?',opts:[['🍜','Resto, kafe, kuliner'],['👕','Konveksi, garment, produksi'],['❄️','Servis, bengkel, instalasi'],['📦','Grosir, distributor'],['🛍️','Toko / toko online'],['💇','Klinik, salon, studio'],['💼','Jasa lainnya']]},
+ tim:{q:'Berapa orang yang bekerja bersama Anda?',opts:[['🙋','Saya sendiri / 1–5 orang'],['👥','6–15 orang'],['🏢','16–50 orang'],['🏭','Lebih dari 50 orang']]},
+ telp:{q:'Seberapa sering Anda ditelepon atau di-chat staf untuk hal yang sebenarnya bisa dijawab sistem?',hint:'Misalnya: "stok masih ada?", "pelanggan ini sudah bayar?"',opts:[['😌','Hampir tidak pernah',0],['🙂','Beberapa kali seminggu',1],['😮‍💨','Setiap hari',2],['🤯','Tidak terhitung lagi',3]]},
+ omzet:{q:'Bagaimana Anda tahu omzet kemarin?',opts:[['📲','Laporan masuk sendiri tiap pagi',0],['☎️','Tanya admin dulu',1],['🧮','Hitung sendiri malam hari',2],['🤷','Baru tahu di akhir bulan',3]]},
+ follow:{q:'Penawaran yang belum dijawab calon pembeli, siapa yang menindaklanjuti?',opts:[['⚙️','Ada sistem yang mengingatkan',0],['🧑‍💼','Staf, kalau ingat',2],['🙋','Saya sendiri',2],['🫥','Biasanya tidak ada',3]]},
+ piutang:{q:'Bagaimana dengan tagihan dan piutang pelanggan?',opts:[['✅','Hampir selalu tepat waktu',0],['⏳','Kadang telat',1],['😬','Sering telat',2],['❓','Saya tidak tahu pasti',3]]},
+ beban:{q:'Pekerjaan mana yang paling ingin Anda lepaskan dari pundak?',hint:'Boleh pilih lebih dari satu.',multi:true,opts:[['💬','Membalas chat pelanggan','cs'],['💰','Menagih & mencatat keuangan','keu'],['📦','Mengecek stok & pembelian','keu'],['👷','Absensi, izin & upah karyawan','hrd'],['🎨','Membuat konten Instagram','konten'],['🎥','Mengatur host live & targetnya','live'],['📊','Menyusun laporan untuk saya','asisten']]},
+ waktu:{q:'Kalau usaha berjalan rapi tanpa Anda harus selalu hadir, waktunya mau dipakai untuk apa?',opts:[['👨‍👩‍👧','Bersama keluarga'],['🏖️','Liburan tanpa ditelepon'],['🚀','Membuka cabang / usaha baru'],['😴','Akhirnya bisa istirahat']]}
+};
+var STAF={
+ cs:['🤝','Staf CS & Penjualan',1790000,'Admin CS online ±Rp2,5–4,5 jt/bln','Membalas chat 24 jam, mencatat calon pembeli, mengirim pesan susulan penawaran.'],
+ asisten:['🧠','Asisten Pribadi Owner',1190000,'Asisten/sekretaris ±Rp3–6 jt/bln','Laporan pagi otomatis dan menjawab "omzet kemarin?" lewat WhatsApp.'],
+ konten:['🎨','Staf Konten',1290000,'Desainer + admin medsos ±Rp3–5 jt/bln','Poster dari foto produk asli, terjadwal di Instagram setelah Anda SETUJU.'],
+ keu:['💰','Staf Keuangan',2490000,'Admin keuangan ±Rp3,5–6 jt/bln','Uang masuk-keluar harian, penagihan DP & piutang, laba rugi bulanan.'],
+ hrd:['👷','Staf HRD',1790000,'Admin HRD ±Rp3,5–6 jt/bln','Absensi & izin lewat WhatsApp, rekap upah/borongan, penilaian bulanan.'],
+ live:['🎥','Staf Marketing Live',1290000,'Koordinator live ±Rp3–5 jt/bln','Jadwal & target host live, laporan omzet per host.']
+};
+var FLOW=['intro','usaha','tim','telp','ins1','omzet','follow','piutang','ins2','beban','waktu','nama','hasil'];
+var QSTEPS=FLOW.filter(function(s){return Q[s]});
+var A={beban:[]},i=0,hist=[];
+var $m=document.getElementById('main'),$n=document.getElementById('next'),$b=document.getElementById('back'),$bar=document.getElementById('bar'),$t=document.getElementById('ttl');
+function sc(k){return Q[k].opts[A[k]][2]}
+function rp(n){return 'Rp'+n.toLocaleString('id-ID')}
+function jt(n){return 'Rp'+(Math.round(n/1e4)/100).toString().replace('.',',')+' jt'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bar(){var k=QSTEPS.indexOf(FLOW[i]);var done=FLOW.slice(0,i+1).filter(function(s){return Q[s]}).length;
+ $bar.innerHTML=QSTEPS.map(function(_,j){return '<i class="'+(j<done?'on':'')+'"></i>'}).join('');}
+function setNext(label,enabled,cls){$n.textContent=label;$n.disabled=!enabled;$n.className='cta'+(cls?' '+cls:'');$n.parentNode.parentNode.style.display=label?'':'none';}
+function go(d){if(d>0){hist.push(i);i++;}else{i=hist.length?hist.pop():0;}render();window.scrollTo(0,0);}
+$b.onclick=function(){go(-1)};
+$n.onclick=function(){if(FLOW[i]==='hasil')return;go(1)};
+
+function question(key){
+ var q=Q[key],multi=!!q.multi;
+ var h='<div class="screen"><h1>'+q.q+'</h1>'+(q.hint?'<p class="hint">'+q.hint+'</p>':'<p class="hint"></p>')+'<div class="opts">';
+ q.opts.forEach(function(o,k){var sel=multi?A[key].indexOf(k)>=0:A[key]===k;
+  h+='<button class="opt'+(multi?' multi':'')+(sel?' sel':'')+'" data-k="'+k+'"><span class="em">'+o[0]+'</span><span class="t">'+o[1]+'</span><span class="ck"></span></button>';});
+ $m.innerHTML=h+'</div></div>';
+ $m.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;
+  if(multi){var a=A[key],p=a.indexOf(k);if(p>=0)a.splice(p,1);else a.push(k);b.classList.toggle('sel');setNext('Lanjut',a.length>0);}
+  else{A[key]=k;$m.querySelectorAll('.opt').forEach(function(x){x.classList.toggle('sel',x===b)});setTimeout(function(){go(1)},260);}}});
+ if(multi)setNext('Lanjut',A[key].length>0);else setNext('',false);
+}
+function render(){
+ var s=FLOW[i];$b.disabled=i===0;bar();
+ if(Q[s])return question(s);
+ if(s==='intro'){$t.textContent='Cek Proses Kerja';
+  $m.innerHTML='<div class="screen insight"><h1>Di mana waktu dan uang usaha Anda bocor?</h1><p>Jawab <b>8 pertanyaan ringan</b>, sekitar 60 detik. Di akhir Anda mendapat <b>skor kerapian proses kerja</b>, bagian yang paling menyita waktu, dan staf AI yang paling cocok membantu.</p><div class="intro-img"><div><span>⏱️</span>±60 detik</div><div><span>🔐</span>Tidak perlu daftar</div><div><span>🎁</span>Gratis</div></div><p class="note">Jawaban Anda tidak disimpan di server. Hasilnya hanya tampil di layar ini, dan dikirim ke kami hanya kalau Anda sendiri yang menekan tombol WhatsApp.</p></div>';
+  return setNext('Mulai',true);}
+ if(s==='ins1'){var t=sc('telp'),jam=[0.25,0.5,1,2][t];var bln=Math.round(jam*26);
+  var head=t>=2?'Anda tidak sendirian.':'Bagus, Anda sudah selangkah lebih rapi.';
+  $m.innerHTML='<div class="screen insight"><h1>'+head+'</h1><p>'+(t>=2?'Banyak pemilik usaha merasa harus selalu siaga di HP, karena jawabannya hanya ada di kepala mereka.':'Tetapi pertanyaan kecil dari staf tetap menumpuk tanpa terasa.')+'</p><p>Coba hitung: kalau pertanyaan seperti itu menyita sekitar <b>'+(jam<1?Math.round(jam*60)+' menit':jam+' jam')+' sehari</b>, dalam sebulan itu</p><div class="card"><div class="big">±'+bln+' jam</div><div class="lbl">waktu Anda per bulan (26 hari kerja), hanya untuk menjawab pertanyaan yang bisa dijawab sistem</div><div class="row"><div><b>'+Math.round(bln/8)+' hari</b><span>setara hari kerja penuh</span></div><div><b>24 jam</b><span>staf AI siap menjawab, tanpa menelepon Anda</span></div></div></div><p class="note">Angka ini perkiraan dari jawaban Anda, bukan hasil audit.</p></div>';
+  return setNext('Lanjut',true);}
+ if(s==='ins2'){var f=sc('follow'),pu=sc('piutang');
+  $m.innerHTML='<div class="screen insight"><h1>Kebocoran yang paling sering tidak terlihat</h1><p>'+(f>=2?'Penawaran yang tidak ditindaklanjuti jarang ditolak pembeli. Biasanya pembeli hanya <b>lupa</b>, lalu membeli di tempat lain.':'Sistem pengingat penawaran Anda sudah membantu. Tinggal memastikan semuanya tercatat.')+'</p><p>Hitung dengan angka usaha Anda sendiri:</p><div class="card"><div class="lbl">Contoh hitungan</div><div class="big">5 × Rp2 jt</div><div class="lbl">= Rp10 juta laba per bulan yang hilang, kalau 5 penawaran sebulan tidak ditindaklanjuti dan laba per order Rp2 juta</div><div class="row"><div><b>1, 3, 7 hari</b><span>pesan susulan otomatis setelah penawaran</span></div><div><b>'+(pu>=2?'Tepat waktu':'Lebih rapi')+'</b><span>pengingat tagihan tanpa rasa sungkan</span></div></div></div><p class="note">Ganti angka 5 dan Rp2 juta dengan angka usaha Anda. Di sesi Bedah Proses kita hitung bersama.</p></div>';
+  return setNext('Lanjut',true);}
+ if(s==='nama'){$t.textContent='Hampir selesai';
+  $m.innerHTML='<div class="screen insight"><h1>Hasil Anda sudah siap 🎉</h1><p>Boleh tahu nama Anda dan nama usahanya? Supaya hasilnya lebih personal. <b>Boleh dikosongkan.</b></p><div class="field"><label for="fn">Nama panggilan</label><input id="fn" autocomplete="given-name" placeholder="mis. Pak Wahyu" value="'+esc(A.nama||'')+'"></div><div class="field"><label for="fu">Nama usaha</label><input id="fu" autocomplete="organization" placeholder="mis. CV Maju Jaya" value="'+esc(A.usahaNama||'')+'"></div></div>';
+  var save=function(){A.nama=document.getElementById('fn').value.trim().slice(0,40);A.usahaNama=document.getElementById('fu').value.trim().slice(0,60);};
+  $m.querySelectorAll('input').forEach(function(x){x.oninput=save});
+  return setNext('Lihat hasil saya',true);}
+ if(s==='hasil'){return hasil();}
+}
+function hasil(){
+ $t.textContent='Hasil Anda';
+ var pts=sc('telp')+sc('omzet')+sc('follow')+sc('piutang');
+ var skor=Math.round(100-pts/12*80-Math.min(A.beban.length,5)*2);skor=Math.max(18,Math.min(96,skor));
+ var lvl=skor>=75?['Sudah cukup rapi','#0a7d5f','#e8f6f0']:skor>=50?['Mulai kewalahan','#b45309','#fdf1e0']:['Banyak yang bocor','#be123c','#fff1f2'];
+ var L=[];
+ if(sc('telp')>=2)L.push(['☎️','Anda menjadi "pusat informasi"','Staf bergantung pada Anda untuk jawaban yang sebenarnya bisa dijawab sistem.']);
+ if(sc('omzet')>=1)L.push(['📉','Angka usaha datang terlambat','Keputusan diambil tanpa data hari kemarin.']);
+ if(sc('follow')>=2)L.push(['🎯','Penawaran tidak ditindaklanjuti','Calon pembeli yang lupa bisa membeli di tempat lain.']);
+ if(sc('piutang')>=1)L.push(['💸','Piutang terlambat ditagih','Uang Anda tertahan di pelanggan.']);
+ if(!L.length)L.push(['🌱','Fondasi sudah baik','Tinggal mengotomatiskan pekerjaan berulang supaya waktu Anda makin longgar.']);
+ // rekomendasi staf
+ var keys=[];A.beban.forEach(function(k){var c=Q.beban.opts[k][2];if(keys.indexOf(c)<0)keys.push(c)});
+ if(sc('omzet')>=1&&keys.indexOf('asisten')<0)keys.push('asisten');
+ if(sc('follow')>=2&&keys.indexOf('cs')<0)keys.unshift('cs');
+ keys=keys.slice(0,6);
+ var tot=keys.reduce(function(s,k){return s+STAF[k][2]},0);
+ var paket=null;
+ if(keys.length>=4||(keys.indexOf('keu')>=0&&keys.indexOf('hrd')>=0))paket=['PRO · Usaha Terkendali',7500000,'Setara pekerjaan ±6 karyawan (gaji ±Rp18,5–32,5 jt/bln)'];
+ else if(keys.length===3)paket=['BASIC · Rapi Jualan',3900000,'Setara pekerjaan ±3 karyawan (gaji ±Rp8,5–15,5 jt/bln)'];
+ var C=2*Math.PI*84,off=C*(1-skor/100);
+ var nm=A.nama?esc(A.nama)+', ':'';
+ var h='<div class="screen"><h1 style="margin-bottom:2px">'+nm+'skor kerapian proses kerja Anda</h1>'+
+  '<div class="gauge"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="#e3e8e4" stroke-width="16"/><circle cx="100" cy="100" r="84" fill="none" stroke="'+lvl[1]+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" id="arc" style="transition:stroke-dashoffset 1.2s ease"/></svg><div class="val"><b id="num">0</b><span>dari 100</span></div></div>'+
+  '<p style="text-align:center"><span class="tag" style="color:'+lvl[1]+';background:'+lvl[2]+'">'+lvl[0]+'</span></p>'+
+  '<h2>Yang paling menyita waktu Anda</h2><div class="leaks">'+L.slice(0,3).map(function(l){return '<div class="leak"><span class="em">'+l[0]+'</span><div><b>'+l[1]+'</b><span>'+l[2]+'</span></div></div>'}).join('')+'</div>'+
+  '<h2>Staf AI yang paling cocok untuk Anda</h2><div class="recs">'+keys.map(function(k,j){var s=STAF[k];return '<div class="rec'+(j===0?' hot':'')+'"><div class="top"><b>'+s[0]+' '+s[1]+'</b><span class="pr">'+jt(s[2])+'/bln</span></div><p>'+s[4]+'</p><p class="vs">Kalau merekrut: '+s[3]+'</p></div>'}).join('')+'</div>';
+ if(paket)h+='<div class="rec hot" style="margin-top:12px;border-style:dashed"><div class="top"><b>💡 Lebih hemat: paket '+paket[0]+'</b><span class="pr">'+jt(paket[1])+'/bln</span></div><p>'+paket[2]+'. Total sewa satuan staf di atas '+jt(tot)+'/bln.</p></div>';
+ h+='<h2>Langkah berikutnya</h2><p class="insight" style="margin-top:8px;font-size:15.5px;color:#26302c">Ngobrol 60 menit gratis untuk <b>Bedah Proses Kerja</b>: kami lihat cara kerja usaha Anda dan tunjukkan bagian mana yang bisa langsung dirapikan. Kalau ternyata belum cocok, kami bilang terus terang.</p>'+
+  '<p class="note">Kami membatasi Bedah Proses gratis supaya setiap usaha dibedah dengan serius. Skor ini gambaran awal dari jawaban Anda, bukan audit.</p>'+
+  '<div class="sec2"><a href="/">Lihat kantor virtual Nexora →</a></div></div>';
+ $m.innerHTML=h;
+ setTimeout(function(){var a=document.getElementById('arc');if(a)a.style.strokeDashoffset=off;var n=document.getElementById('num'),v=0,t=setInterval(function(){v+=2;if(v>=skor){v=skor;clearInterval(t)}n.textContent=v},18);},120);
+ var siapa=(A.nama?' saya '+A.nama:'')+(A.usahaNama?(A.nama?' dari ':' saya dari ')+A.usahaNama:'');
+ var msg='Halo Nexora,'+siapa+(siapa?'.':'')+'\nSaya sudah isi Cek Proses Kerja:\n• Bidang: '+Q.usaha.opts[A.usaha][1]+'\n• Tim: '+Q.tim.opts[A.tim][1]+'\n• Skor: '+skor+'/100 ('+lvl[0]+')\n• Yang paling ingin dilepas: '+A.beban.map(function(k){return Q.beban.opts[k][1]}).join(', ')+'\n• Kalau ada waktu luang mau: '+Q.waktu.opts[A.waktu][1]+'\nSaya mau jadwalkan Bedah Proses Kerja gratis.';
+ setNext('💬 Jadwalkan Bedah Proses via WhatsApp',true,'wa');
+ $n.onclick=function(){if(FLOW[i]!=='hasil'){go(1);return;}window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');};
+}
+// kembalikan handler default saat keluar dari hasil
+var _render=render;render=function(){$n.onclick=function(){if(FLOW[i]==='hasil')return;go(1)};_render();};
+render();
+})();
+</script>
+</body></html>
